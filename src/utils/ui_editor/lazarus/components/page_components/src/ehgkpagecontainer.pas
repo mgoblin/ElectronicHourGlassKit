@@ -163,6 +163,15 @@ type
     }
     procedure DeletePage(Index: Cardinal); virtual;
 
+    {
+     Removes all pages from the container and reinitializes it with a single
+     page whose LEDs are all off.
+
+     Unlike DeletePage, this method does not fire BeforePageDelete or
+     AfterPageDelete events, and it does not validate the page count against
+     MinPages. The container is guaranteed to hold exactly MinPages (one) page
+     after the call completes.
+    }
     procedure Clear; virtual;
 
     {
