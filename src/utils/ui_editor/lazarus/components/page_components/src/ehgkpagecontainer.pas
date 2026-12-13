@@ -303,6 +303,16 @@ type
      }
     procedure DeletePage(Index: Cardinal); override;
 
+    {
+     Removes all pages from the container and reinitializes it with a single
+     page whose LEDs are all off. After clearing, CurrentPageIndex is set to
+     zero.
+
+     This method calls inherited Clear to reset the page list, then calls
+     First to reset the current page index. OnPageIndexChange fires only when
+     the current index was not already zero before the call. BeforePageDelete
+     and AfterPageDelete events are not fired for any of the removed pages.
+    }
     procedure Clear; override;
 
     {
