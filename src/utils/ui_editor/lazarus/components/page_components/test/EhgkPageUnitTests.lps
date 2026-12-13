@@ -214,9 +214,9 @@
         <UnitName Value="EhgkPageContainer"/>
         <IsVisibleTab Value="True"/>
         <EditorIndex Value="2"/>
-        <TopLine Value="169"/>
-        <CursorPos X="6" Y="174"/>
-        <UsageCount Value="24"/>
+        <TopLine Value="576"/>
+        <CursorPos X="9" Y="581"/>
+        <UsageCount Value="25"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -254,7 +254,7 @@
         <UnitName Value="EhgkFileLoader"/>
         <TopLine Value="93"/>
         <CursorPos X="15" Y="100"/>
-        <UsageCount Value="10"/>
+        <UsageCount Value="11"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -270,7 +270,7 @@
         <UsageCount Value="10"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="22">
+    <JumpHistory HistoryIndex="23">
       <Position>
         <Filename Value="../src/ehgkfileloader.pas"/>
         <Caret Line="8" Column="31"/>
@@ -361,6 +361,10 @@
       <Position>
         <Filename Value="../src/ehgkfileloader.pas"/>
         <Caret Line="25" Column="15" TopLine="13"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="306" Column="31" TopLine="286"/>
       </Position>
     </JumpHistory>
     <RunParams>

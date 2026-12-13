@@ -303,6 +303,8 @@ type
      }
     procedure DeletePage(Index: Cardinal); override;
 
+    procedure Clear; override;
+
     {
      Selects the first page by setting CurrentPageIndex to zero. Fires
      OnPageIndexChange only if the current index changes.
@@ -571,6 +573,12 @@ begin
   finally
     FreeAndNil(DeletedPage);
   end;
+end;
+
+procedure TEhgkPageNavigatableContainer.Clear;
+begin
+  inherited Clear;
+  First;
 end;
 
 procedure TEhgkPageNavigatableContainer.First;
