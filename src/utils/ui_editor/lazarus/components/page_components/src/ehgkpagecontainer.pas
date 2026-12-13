@@ -174,6 +174,8 @@ type
     }
     procedure Clear; virtual;
 
+    procedure Load(pagesList: TEhgkPageList); virtual;
+
     {
      Provides access to the page at the specified zero-based index.
      Raises TContainerIndexOutOfBoundsError if Index is outside the
@@ -314,6 +316,8 @@ type
      and AfterPageDelete events are not fired for any of the removed pages.
     }
     procedure Clear; override;
+
+    procedure Load(pagesList: TEhgkPageList); override;
 
     {
      Selects the first page by setting CurrentPageIndex to zero. Fires
@@ -534,6 +538,32 @@ begin
   end;
 end;
 
+procedure TEhgkPageContainer.Load(pagesList: TEhgkPageList);
+var
+  i: Integer;
+  p: TEhgkPage;
+begin
+  if pagesList.Count > MaxPageCount then
+     raise TContainerFullError.Create('Page list is too large to load');
+
+  FPagesList.Clear;
+
+  if pagesList.Count > 0 then
+  begin
+    for i := 0 to pagesList.Count - 1 do
+    begin
+      p := TEhgkPage.Create(Nil);
+      p.Value := pagesList.Items[i].Value;
+      FPagesList.Add(p);
+    end;
+  end;
+
+  while FPagesList.Count < MinPages do
+  begin
+    FPagesList.Add(TEhgkPage.Create(Nil));
+  end;
+end;
+
 procedure TEhgkPageNavigatableContainer.SetCurrentPageIndex(AValue: Cardinal);
 begin
   if FCurrentPageIndex = AValue then Exit;
@@ -588,6 +618,12 @@ end;
 procedure TEhgkPageNavigatableContainer.Clear;
 begin
   inherited Clear;
+  First;
+end;
+
+procedure TEhgkPageNavigatableContainer.Load(pagesList: TEhgkPageList);
+begin
+  inherited Load(pagesList);
   First;
 end;
 

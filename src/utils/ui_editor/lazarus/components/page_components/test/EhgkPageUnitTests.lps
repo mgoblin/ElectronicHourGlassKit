@@ -9,7 +9,7 @@
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
         <CursorPos Y="23"/>
-        <UsageCount Value="86"/>
+        <UsageCount Value="87"/>
       </Unit>
       <Unit>
         <Filename Value="EhgkPageTestCases.pas"/>
@@ -17,7 +17,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="10"/>
         <CursorPos X="20" Y="278"/>
-        <UsageCount Value="85"/>
+        <UsageCount Value="86"/>
       </Unit>
       <Unit>
         <Filename Value="EhgkPageValuePropertyTestCase.pas"/>
@@ -26,7 +26,7 @@
         <WindowIndex Value="-1"/>
         <TopLine Value="-1"/>
         <CursorPos X="-1" Y="-1"/>
-        <UsageCount Value="77"/>
+        <UsageCount Value="78"/>
       </Unit>
       <Unit>
         <Filename Value="EhgkPageLedsIndexedPropertyTestCase.pas"/>
@@ -34,7 +34,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="99"/>
         <CursorPos X="42" Y="40"/>
-        <UsageCount Value="77"/>
+        <UsageCount Value="78"/>
       </Unit>
       <Unit>
         <Filename Value="EhgkPageContainerTestCase.pas"/>
@@ -42,16 +42,15 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="638"/>
         <CursorPos X="11" Y="623"/>
-        <UsageCount Value="61"/>
+        <UsageCount Value="62"/>
       </Unit>
       <Unit>
         <Filename Value="EhgkPageNavigatableContainerTestCase.pas"/>
         <IsPartOfProject Value="True"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="2"/>
         <TopLine Value="857"/>
         <CursorPos Y="876"/>
-        <UsageCount Value="57"/>
+        <UsageCount Value="58"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -60,7 +59,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="139"/>
         <CursorPos X="3" Y="61"/>
-        <UsageCount Value="24"/>
+        <UsageCount Value="25"/>
       </Unit>
       <Unit>
         <Filename Value="EhgkPagesContainerTestCase.pas"/>
@@ -214,10 +213,11 @@
       <Unit>
         <Filename Value="../src/ehgkpagecontainer.pas"/>
         <UnitName Value="EhgkPageContainer"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="576"/>
-        <CursorPos X="46" Y="578"/>
-        <UsageCount Value="25"/>
+        <TopLine Value="545"/>
+        <CursorPos X="56" Y="547"/>
+        <UsageCount Value="26"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -253,9 +253,9 @@
       <Unit>
         <Filename Value="../src/ehgkfileloader.pas"/>
         <UnitName Value="EhgkFileLoader"/>
-        <TopLine Value="87"/>
-        <CursorPos X="21" Y="88"/>
-        <UsageCount Value="11"/>
+        <TopLine Value="81"/>
+        <CursorPos X="12" Y="100"/>
+        <UsageCount Value="12"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -278,91 +278,7 @@
         <UsageCount Value="10"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="23">
-      <Position>
-        <Filename Value="../src/ehgkfileloader.pas"/>
-        <Caret Line="8" Column="31"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkfileloader.pas"/>
-        <Caret Line="98" Column="9" TopLine="86"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkfileloader.pas"/>
-        <Caret Line="16" Column="22" TopLine="4"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkfileloader.pas"/>
-        <Caret Line="98" Column="15" TopLine="86"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkfileloader.pas"/>
-        <Caret Line="101" Column="31" TopLine="90"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkpagecontainer.pas"/>
-        <Caret Line="310" Column="56" TopLine="169"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkpagecontainer.pas"/>
-        <Caret Line="151" Column="14" TopLine="141"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkfileloader.pas"/>
-        <Caret Line="101" Column="32" TopLine="90"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkfileloader.pas"/>
-        <Caret Line="122" Column="19" TopLine="99"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkfileloader.pas"/>
-        <Caret Line="118" Column="46" TopLine="101"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkfileloader.pas"/>
-        <Caret Line="16" Column="5" TopLine="4"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkpagecontainer.pas"/>
-        <Caret Line="129" Column="20" TopLine="114"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkpagecontainer.pas"/>
-        <Caret Line="453" Column="28" TopLine="442"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkpagecontainer.pas"/>
-        <Caret Line="511" Column="9" TopLine="500"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkpagecontainer.pas"/>
-        <Caret Line="82" Column="5" TopLine="71"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkpagecontainer.pas"/>
-        <Caret Line="29" Column="44" TopLine="18"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkpagecontainer.pas"/>
-        <Caret Line="512" Column="24" TopLine="501"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkpagecontainer.pas"/>
-        <Caret Line="129" Column="20" TopLine="128"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkpagecontainer.pas"/>
-        <Caret Line="450" Column="34" TopLine="442"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkfileloader.pas"/>
-        <Caret Line="25" Column="15" TopLine="13"/>
-      </Position>
-      <Position>
-        <Filename Value="../src/ehgkpagecontainer.pas"/>
-        <Caret Line="306" Column="31" TopLine="286"/>
-      </Position>
+    <JumpHistory HistoryIndex="29">
       <Position>
         <Filename Value="../src/ehgkfileloader.pas"/>
         <Caret Line="88" Column="21" TopLine="87"/>
@@ -374,6 +290,113 @@
       <Position>
         <Filename Value="EhgkPageNavigatableContainerTestCase.pas"/>
         <Caret Line="85" Column="24" TopLine="72"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="578" Column="29" TopLine="576"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="278" Column="9"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="177" Column="44" TopLine="166"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="541" Column="3" TopLine="135"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="175" Column="15" TopLine="167"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="164" Column="21" TopLine="147"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="507" Column="13" TopLine="489"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="100" Column="20" TopLine="90"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="447" Column="3" TopLine="231"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="151" Column="27" TopLine="142"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="177" Column="17" TopLine="169"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="549" Column="40" TopLine="538"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="550" Column="8" TopLine="539"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="82" Column="5" TopLine="71"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="29" Column="54" TopLine="18"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="551" Column="3" TopLine="539"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="175" Column="15" TopLine="166"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="177" Column="17" TopLine="165"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="545" Column="12" TopLine="536"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="33" Column="18" TopLine="16"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="38" Column="6" TopLine="16"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="123" Column="16" TopLine="106"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="151" Column="16" TopLine="144"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="545" Column="61" TopLine="504"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="320" Column="44" TopLine="309"/>
+      </Position>
+      <Position>
+        <Filename Value="../src/ehgkpagecontainer.pas"/>
+        <Caret Line="627" Column="3" TopLine="616"/>
       </Position>
     </JumpHistory>
     <RunParams>
