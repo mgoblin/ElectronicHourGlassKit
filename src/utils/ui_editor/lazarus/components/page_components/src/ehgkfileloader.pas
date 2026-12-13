@@ -5,16 +5,17 @@ unit EhgkFileLoader;
 interface
 
 uses
-  Classes, SysUtils, LResources, pd_parser, EhgkPageContainer;
+  Classes, SysUtils, LResources, nullable, pd_parser, EhgkPageContainer;
 
 type
   TEhgkParseErrorEvent = procedure(Sender: TObject; const Msg: string) of object;
+  TNullableString = specialize TNullable<String>;
 
   TEhgkFileLoader = class(TComponent)
   private
     FFileName: String;
     FPageContainer: TEhgkPageContainer;
-    FLastError: String;
+    FLastError: TNullableString;
     FOnParsed: TNotifyEvent;
     FOnError: TEhgkParseErrorEvent;
     procedure SetFileName(const AValue: String);
@@ -22,10 +23,11 @@ type
   public
     constructor Create(AOwner: TComponent); override;
     function Load: Boolean;
+
+    property LastError: TNullableString read FLastError;
   published
     property FileName: String read FFileName write SetFileName;
     property PageContainer: TEhgkPageContainer read FPageContainer write SetPageContainer;
-    property LastError: String read FLastError;
     property OnParsed: TNotifyEvent read FOnParsed write FOnParsed;
     property OnError: TEhgkParseErrorEvent read FOnError write FOnError;
   end;
@@ -45,7 +47,7 @@ procedure TEhgkFileLoader.SetFileName(const AValue: String);
 begin
   if FFileName = AValue then Exit;
   FFileName := AValue;
-  FLastError := '';
+  FLastError.Empty;
 end;
 
 procedure TEhgkFileLoader.SetPageContainer(AValue: TEhgkPageContainer);
@@ -60,7 +62,7 @@ var
   i: Integer;
 begin
   Result := False;
-  FLastError := '';
+  FLastError.Empty;
 
   if FFileName = '' then
   begin

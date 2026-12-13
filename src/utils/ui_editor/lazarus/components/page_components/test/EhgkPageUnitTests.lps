@@ -251,7 +251,8 @@
         <Filename Value="../src/ehgkfileloader.pas"/>
         <UnitName Value="EhgkFileLoader"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="34" Y="8"/>
+        <TopLine Value="4"/>
+        <CursorPos X="5" Y="16"/>
         <UsageCount Value="10"/>
         <Loaded Value="True"/>
       </Unit>

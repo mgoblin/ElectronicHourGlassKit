@@ -163,6 +163,8 @@ type
     }
     procedure DeletePage(Index: Cardinal); virtual;
 
+    procedure Clear; virtual;
+
     {
      Provides access to the page at the specified zero-based index.
      Raises TContainerIndexOutOfBoundsError if Index is outside the
@@ -496,6 +498,25 @@ begin
     FireAfterPageDeleteEvent(P);
   finally
     FreeAndNil(P);
+  end;
+end;
+
+procedure TEhgkPageContainer.Clear;
+var
+  i: Integer;
+  p: TEhgkPage;
+begin
+  for i := 0 to FPagesList.Count - 1 do
+  begin
+    p := FPagesList.Items[i];
+    FreeAndNil(p);
+  end;
+  FPagesList.Clear;
+
+  for i := 0 to MinPages - 1 do
+  begin
+    p := TEhgkPage.Create(Nil);
+    FPagesList.Add(p);
   end;
 end;
 
