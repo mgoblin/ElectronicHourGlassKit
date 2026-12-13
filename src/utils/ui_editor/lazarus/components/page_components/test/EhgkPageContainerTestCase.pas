@@ -85,6 +85,12 @@ type
     procedure TestBeforeDeletePageRaiseException;
     procedure TestBeforeDeletePageFirst;
     procedure TestBeforeDeletePageLast;
+
+    procedure TestClear;
+    procedure TestClearWithMultiplePages;
+    procedure TestClearFreesAllPages;
+    procedure TestClearResetsPageValues;
+    procedure TestClearPreservesContainerName;
   end;
 
 implementation
@@ -605,6 +611,100 @@ begin
     FBeforeDeletePageIndex);
   AssertEquals('PageCount after delete should be 1', 1,
     PageContainer.PageCount);
+end;
+
+procedure TEhgkPageContainerTestCase.TestClear;
+var
+  OriginalPage: TEhgkPage;
+begin
+  OriginalPage := PageContainer.Page[0];
+
+  PageContainer.Clear;
+
+  AssertEquals('Page count after clear must be MinPages (1)',
+    TEhgkPageContainer.MinPages, PageContainer.PageCount);
+  AssertNotNull('Page[0] after clear must not be Nil', PageContainer.Page[0]);
+  AssertEquals('Page[0] value after clear must be 0 (all LEDs off)',
+    0, PageContainer.Page[0].Value);
+end;
+
+procedure TEhgkPageContainerTestCase.TestClearWithMultiplePages;
+begin
+  PageContainer.AddPage;
+  PageContainer.AddPage;
+  PageContainer.AddPage;
+  AssertEquals('Container must have 4 pages before clear', 4,
+    PageContainer.PageCount);
+
+  PageContainer.Page[0].Value := 10;
+  PageContainer.Page[1].Value := 20;
+  PageContainer.Page[2].Value := 30;
+  PageContainer.Page[3].Value := 40;
+
+  PageContainer.Clear;
+
+  AssertEquals('Page count after clear must be 1', 1,
+    PageContainer.PageCount);
+  AssertEquals('Page[0] value after clear must be 0', 0,
+    PageContainer.Page[0].Value);
+end;
+
+procedure TEhgkPageContainerTestCase.TestClearFreesAllPages;
+var
+  Observer: TPageDestructionObserver;
+  Index: Integer;
+  FreedPageCount: Integer;
+begin
+  Observer := TPageDestructionObserver.Create(Nil);
+  try
+    PageContainer.AddPage;
+    PageContainer.AddPage;
+    AssertEquals('Container must have 3 pages before clear', 3,
+      PageContainer.PageCount);
+
+    for Index := 0 to PageContainer.PageCount - 1 do
+      PageContainer.Page[Index].FreeNotification(Observer);
+
+    FreedPageCount := Observer.DestroyedPageCount;
+
+    PageContainer.Clear;
+
+    AssertEquals('Clear must free all existing pages',
+      FreedPageCount + 3, Observer.DestroyedPageCount);
+  finally
+    Observer.Free;
+  end;
+end;
+
+procedure TEhgkPageContainerTestCase.TestClearResetsPageValues;
+begin
+  PageContainer.AddPage;
+  PageContainer.AddPage;
+  PageContainer.Page[0].Value := 100;
+  PageContainer.Page[1].Value := 200;
+  PageContainer.Page[2].Value := 300;
+
+  PageContainer.Clear;
+
+  AssertEquals('Page[0] value after clear must be 0 (all LEDs off)',
+    0, PageContainer.Page[0].Value);
+
+  PageContainer.AddPage;
+  AssertEquals('New page after clear must have value 0',
+    0, PageContainer.Page[1].Value);
+end;
+
+procedure TEhgkPageContainerTestCase.TestClearPreservesContainerName;
+begin
+  PageContainer.AddPage;
+  PageContainer.AddPage;
+
+  PageContainer.Clear;
+
+  AssertEquals('Container name must be preserved after clear',
+    'EhgkPageContainer1', PageContainer.Name);
+  AssertEquals('Container class must be TEhgkPageContainer',
+    'TEhgkPageContainer', PageContainer.ClassName);
 end;
 
 procedure TEhgkPageContainerTestCase.BeforeAddPageHandler(Sender: TObject;

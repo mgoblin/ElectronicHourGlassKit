@@ -504,19 +504,12 @@ end;
 procedure TEhgkPageContainer.Clear;
 var
   i: Integer;
-  p: TEhgkPage;
 begin
-  for i := 0 to FPagesList.Count - 1 do
-  begin
-    p := FPagesList.Items[i];
-    FreeAndNil(p);
-  end;
   FPagesList.Clear;
 
   for i := 0 to MinPages - 1 do
   begin
-    p := TEhgkPage.Create(Nil);
-    FPagesList.Add(p);
+    FPagesList.Add(TEhgkPage.Create(Nil));
   end;
 end;
 
