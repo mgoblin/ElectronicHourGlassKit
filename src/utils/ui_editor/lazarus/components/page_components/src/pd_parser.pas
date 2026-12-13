@@ -13,23 +13,22 @@ unit pd_parser;
 
 interface
 
-uses SysUtils, fgl;
+uses SysUtils, EhgkPageList, EhgkPage;
 
 type
-  TPagesList = class(specialize TFPGList<UInt64>);
   UnterminatedBlockCommentException = class(Exception)
   end; 
   InvalidLedException = class(Exception)
   end;
 
-function ParsePages(const inputFileName: String; pages: TPagesList): Boolean;
+function ParsePages(const inputFileName: String; pages: TEhgkPageList): Boolean;
 
 implementation
 
 uses yacclib, lexlib;
 
 var
-  PagesList: TPagesList;   
+  PagesList: TEhgkPageList;
   InvalidLedReason: string = '';       // shared with lexer via {$include}
   LineNo: Integer = 1;                 // current line number
   BlockCommentStartLine: Integer = 0;  // line where /* started
@@ -83,13 +82,13 @@ begin
          DebugLog('Done'); 
        end;
    2 : begin
-         
-         PagesList.Add(yyv[yysp-0].yyUInt64);
+         PagesList.Add(TEhgkPage.Create(Nil));
+         PagesList[PagesList.Count - 1].Value := yyv[yysp-0].yyUInt64;
          
        end;
    3 : begin
-         
-         PagesList.Add(yyv[yysp-0].yyUInt64);
+         PagesList.Add(TEhgkPage.Create(Nil));
+         PagesList[PagesList.Count - 1].Value := yyv[yysp-0].yyUInt64;
          
        end;
    4 : begin
@@ -447,9 +446,8 @@ end(*yyparse*);
 
 {$include pd_lexer.pas}
 
-function ParsePages(const inputFileName: String; pages: TPagesList): Boolean;
+function ParsePages(const inputFileName: String; pages: TEhgkPageList): Boolean;
 var 
-  i: Integer;
   ParserStage: string;
   PreviousYyWrap: yywrap_t;
 begin
@@ -476,7 +474,7 @@ begin
     PreviousYyWrap := yywrap;
     yywrap := @ParserYyWrap;
     try
-      PagesList := TPagesList.Create();
+      PagesList := TEhgkPageList.Create();
       try
         ParserStage := 'parse input';
         if yyparse() = 0 then
@@ -490,8 +488,8 @@ begin
               Format('Line %d: Unterminated block comment',
                 [BlockCommentStartLine]));
 
-          for i := 0 to PagesList.Count - 1 do
-            pages.Add(PagesList[i]);
+          while PagesList.Count > 0 do
+            pages.Add(PagesList.Extract(PagesList[0]));
 
           Result := True;
         end;

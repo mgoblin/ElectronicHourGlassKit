@@ -9,23 +9,22 @@ unit pd_parser;
 
 interface
 
-uses SysUtils, fgl;
+uses SysUtils, EhgkPageList, EhgkPage;
 
 type
-  TPagesList = class(specialize TFPGList<UInt64>);
   UnterminatedBlockCommentException = class(Exception)
   end; 
   InvalidLedException = class(Exception)
   end;
 
-function ParsePages(const inputFileName: String; pages: TPagesList): Boolean;
+function ParsePages(const inputFileName: String; pages: TEhgkPageList): Boolean;
 
 implementation
 
 uses yacclib, lexlib;
 
 var
-  PagesList: TPagesList;   
+  PagesList: TEhgkPageList;
   InvalidLedReason: string = '';       // shared with lexer via {$include}
   LineNo: Integer = 1;                 // current line number
   BlockCommentStartLine: Integer = 0;  // line where /* started
@@ -67,10 +66,12 @@ start : pages { DebugLog('Done'); }
       ;
 
 pages :   page_line             { 
-                                  PagesList.Add($1);
+                                  PagesList.Add(TEhgkPage.Create(Nil));
+                                  PagesList[PagesList.Count - 1].Value := $1;
                                 }
         | pages ',' page_line   {  
-                                  PagesList.Add($3);
+                                  PagesList.Add(TEhgkPage.Create(Nil));
+                                  PagesList[PagesList.Count - 1].Value := $3;
                                 }
       ;
 
@@ -104,7 +105,7 @@ empty: EMPTY_PAGE { $$ := $1; DebugLog(Format('EMPTY_PAGE value: %d', [$$])); };
 
 {$include pd_lexer.pas}
 
-function ParsePages(const inputFileName: String; pages: TPagesList): Boolean;
+function ParsePages(const inputFileName: String; pages: TEhgkPageList): Boolean;
 var 
   i: Integer;
   ParserStage: string;
@@ -133,7 +134,7 @@ begin
     PreviousYyWrap := yywrap;
     yywrap := @ParserYyWrap;
     try
-      PagesList := TPagesList.Create();
+      PagesList := TEhgkPageList.Create();
       try
         ParserStage := 'parse input';
         if yyparse() = 0 then
@@ -147,8 +148,8 @@ begin
               Format('Line %d: Unterminated block comment',
                 [BlockCommentStartLine]));
 
-          for i := 0 to PagesList.Count - 1 do
-            pages.Add(PagesList[i]);
+          while PagesList.Count > 0 do
+            pages.Add(PagesList.Extract(PagesList[0]));
 
           Result := True;
         end;

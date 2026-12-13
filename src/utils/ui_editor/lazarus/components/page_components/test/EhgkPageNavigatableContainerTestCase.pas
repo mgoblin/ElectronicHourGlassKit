@@ -5,7 +5,8 @@ unit EhgkPageNavigatableContainerTestCase;
 interface
 
 uses
-  Classes, SysUtils, fpcunit, testregistry, EhgkPage, EhgkPageContainer;
+  Classes, SysUtils, fpcunit, testregistry, EhgkPage, EhgkPageContainer,
+  EhgkPageList;
 
 type
 

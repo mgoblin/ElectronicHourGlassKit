@@ -9,7 +9,8 @@ unit EhgkPageContainerTestCase;
 interface
 
 uses
-  Classes, SysUtils, fpcunit, testregistry, EhgkPage, EhgkPageContainer;
+  Classes, SysUtils, fpcunit, testregistry, EhgkPage, EhgkPageContainer,
+  EhgkPageList;
 
 type
   HandlerException = class(Exception);

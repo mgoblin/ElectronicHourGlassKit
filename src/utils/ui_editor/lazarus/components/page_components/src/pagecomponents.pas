@@ -8,7 +8,8 @@ unit PageComponents;
 interface
 
 uses
-  EhgkPage, EhgkPageContainer, EhgkFileLoader, pd_parser, LazarusPackageIntf;
+  EhgkPage, EhgkPageContainer, EhgkFileLoader, pd_parser, EhgkPageList, 
+  LazarusPackageIntf;
 
 implementation
 

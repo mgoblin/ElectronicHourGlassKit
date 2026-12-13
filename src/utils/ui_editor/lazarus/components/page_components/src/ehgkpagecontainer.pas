@@ -19,15 +19,9 @@ unit EhgkPageContainer;
 interface
 
 uses
-  Classes, SysUtils, LResources, fgl, EhgkPage;
+  Classes, SysUtils, LResources, fgl, EhgkPage, EhgkPageList;
 
 type
-  {
-   Typed object list for storing TEhgkPage instances used by page containers.
-   Object ownership follows the TFPGObjectList ownership setting.
-  }
-  TEhgkPageList = specialize TFPGObjectList<TEhgkPage>;
-
   { Raised when an operation would leave a page container with no pages. }
   TContainerEmptyError = class(Exception);
 

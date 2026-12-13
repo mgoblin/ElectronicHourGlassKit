@@ -5,13 +5,13 @@ unit PdParserTestCases;
 interface
 
 uses
-  Classes, SysUtils, fpcunit, testregistry, pd_parser;
+  Classes, SysUtils, fpcunit, testregistry, pd_parser, EhgkPageList;
 
 type
   TPdParserTestCase = class(TTestCase)
   private
     FInputFileName: string;
-    function ParseInput(const Input: string; Pages: TPagesList): Boolean;
+    function ParseInput(const Input: string; Pages: TEhgkPageList): Boolean;
     procedure AssertInvalidLed(const Input, ExpectedMessage: string);
   protected
     procedure SetUp; override;
@@ -47,7 +47,7 @@ begin
 end;
 
 function TPdParserTestCase.ParseInput(const Input: string;
-  Pages: TPagesList): Boolean;
+  Pages: TEhgkPageList): Boolean;
 var
   InputFile: TFileStream;
 begin
@@ -65,9 +65,9 @@ end;
 procedure TPdParserTestCase.AssertInvalidLed(const Input,
   ExpectedMessage: string);
 var
-  Pages: TPagesList;
+  Pages: TEhgkPageList;
 begin
-  Pages := TPagesList.Create;
+  Pages := TEhgkPageList.Create;
   try
     try
       ParseInput(Input, Pages);
@@ -85,19 +85,19 @@ end;
 
 procedure TPdParserTestCase.TestParseLedList;
 var
-  Pages: TPagesList;
+  Pages: TEhgkPageList;
 begin
-  Pages := TPagesList.Create;
+  Pages := TEhgkPageList.Create;
   try
     AssertTrue('A valid LED list should parse',
       ParseInput('L1|L2,L1,L2', Pages));
     AssertEquals('Three pages should be parsed', 3, Pages.Count);
     AssertEquals('LEDs in a page should combine into bits', '3',
-      UIntToStr(Pages[0]));
+      UIntToStr(Pages[0].Value));
     AssertEquals('The second page should contain LED 1', '1',
-      UIntToStr(Pages[1]));
+      UIntToStr(Pages[1].Value));
     AssertEquals('The third page should contain LED 2', '2',
-      UIntToStr(Pages[2]));
+      UIntToStr(Pages[2].Value));
   finally
     Pages.Free;
   end;
@@ -105,17 +105,17 @@ end;
 
 procedure TPdParserTestCase.TestParseEmptyPages;
 var
-  Pages: TPagesList;
+  Pages: TEhgkPageList;
 begin
-  Pages := TPagesList.Create;
+  Pages := TEhgkPageList.Create;
   try
     AssertTrue('EMPTY_PAGE should parse as an empty page',
       ParseInput('EMPTY_PAGE,L2,EMPTY_PAGE', Pages));
     AssertEquals('Three pages should be parsed', 3, Pages.Count);
-    AssertEquals('The first page should be empty', '0', UIntToStr(Pages[0]));
+    AssertEquals('The first page should be empty', '0', UIntToStr(Pages[0].Value));
     AssertEquals('The middle page should contain LED 2', '2',
-      UIntToStr(Pages[1]));
-    AssertEquals('The last page should be empty', '0', UIntToStr(Pages[2]));
+      UIntToStr(Pages[1].Value));
+    AssertEquals('The last page should be empty', '0', UIntToStr(Pages[2].Value));
   finally
     Pages.Free;
   end;
@@ -123,18 +123,18 @@ end;
 
 procedure TPdParserTestCase.TestParseCommentsAndWhitespace;
 var
-  Pages: TPagesList;
+  Pages: TEhgkPageList;
 begin
-  Pages := TPagesList.Create;
+  Pages := TEhgkPageList.Create;
   try
     AssertTrue('Comments and whitespace should be ignored',
       ParseInput('  L1 | L2, // line comment' + LineEnding +
         '/* block' + LineEnding + 'comment */ L4', Pages));
     AssertEquals('Two pages should be parsed', 2, Pages.Count);
     AssertEquals('The first page should contain LEDs 1 and 2', '3',
-      UIntToStr(Pages[0]));
+      UIntToStr(Pages[0].Value));
     AssertEquals('The second page should contain LED 4', '8',
-      UIntToStr(Pages[1]));
+      UIntToStr(Pages[1].Value));
   finally
     Pages.Free;
   end;
@@ -142,20 +142,20 @@ end;
 
 procedure TPdParserTestCase.TestParseTrailingComments;
 var
-  Pages: TPagesList;
+  Pages: TEhgkPageList;
 begin
-  Pages := TPagesList.Create;
+  Pages := TEhgkPageList.Create;
   try
     AssertTrue('A trailing line comment should be ignored',
       ParseInput('L1 // c', Pages));
     AssertEquals('The LED before the line comment should be parsed', '1',
-      UIntToStr(Pages[0]));
+      UIntToStr(Pages[0].Value));
 
     Pages.Clear;
     AssertTrue('A trailing block comment should be ignored',
       ParseInput('L1 /* c */', Pages));
     AssertEquals('The LED before the block comment should be parsed', '1',
-      UIntToStr(Pages[0]));
+      UIntToStr(Pages[0].Value));
   finally
     Pages.Free;
   end;
@@ -163,19 +163,19 @@ end;
 
 procedure TPdParserTestCase.TestParseLedBoundaries;
 var
-  Pages: TPagesList;
+  Pages: TEhgkPageList;
 begin
-  Pages := TPagesList.Create;
+  Pages := TEhgkPageList.Create;
   try
     AssertTrue('LED indices 33, 56, and 57 should parse',
       ParseInput('L33,L56,L57', Pages));
     AssertEquals('Three boundary LEDs should be parsed', 3, Pages.Count);
     AssertEquals('LED 33 should map to bit 32', '4294967296',
-      UIntToStr(Pages[0]));
+      UIntToStr(Pages[0].Value));
     AssertEquals('LED 56 should map to bit 55', '36028797018963968',
-      UIntToStr(Pages[1]));
+      UIntToStr(Pages[1].Value));
     AssertEquals('LED 57 should map to bit 56', '72057594037927936',
-      UIntToStr(Pages[2]));
+      UIntToStr(Pages[2].Value));
   finally
     Pages.Free;
   end;
@@ -215,7 +215,7 @@ end;
 
 procedure TPdParserTestCase.TestRejectIncompletePageList;
 var
-  Pages: TPagesList;
+  Pages: TEhgkPageList;
   InvalidInputs: array[0..2] of string;
   ParseSucceeded: Boolean;
   PreviousIsConsole: Boolean;
@@ -225,7 +225,7 @@ begin
   InvalidInputs[1] := 'L1 L2';
   InvalidInputs[2] := ',L1';
 
-  Pages := TPagesList.Create;
+  Pages := TEhgkPageList.Create;
   PreviousIsConsole := IsConsole;
   try
     IsConsole := False;
@@ -251,9 +251,9 @@ end;
 
 procedure TPdParserTestCase.TestRejectUnterminatedBlockComment;
 var
-  Pages: TPagesList;
+  Pages: TEhgkPageList;
 begin
-  Pages := TPagesList.Create;
+  Pages := TEhgkPageList.Create;
   try
     try
       ParseInput('L1' + LineEnding + '/* unfinished', Pages);
@@ -271,15 +271,15 @@ end;
 
 procedure TPdParserTestCase.TestParserStateResetsAfterErrors;
 var
-  Pages: TPagesList;
+  Pages: TEhgkPageList;
 begin
-  Pages := TPagesList.Create;
+  Pages := TEhgkPageList.Create;
   try
     AssertInvalidLed('L58', 'Line 1: LED index out of bounds 1..57: L58');
     AssertTrue('A valid parse should work after an invalid LED',
       ParseInput('L3', Pages));
     AssertEquals('The valid parse after an invalid LED should be added',
-      '4', UIntToStr(Pages[0]));
+      '4', UIntToStr(Pages[0].Value));
 
     Pages.Clear;
     try
@@ -293,7 +293,7 @@ begin
     AssertTrue('A valid parse should work after an unterminated comment',
       ParseInput('L2', Pages));
     AssertEquals('The valid parse after an unterminated comment should be added',
-      '2', UIntToStr(Pages[0]));
+      '2', UIntToStr(Pages[0].Value));
   finally
     Pages.Free;
   end;

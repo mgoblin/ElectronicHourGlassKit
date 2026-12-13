@@ -5,7 +5,8 @@ unit EhgkFileLoader;
 interface
 
 uses
-  Classes, SysUtils, LResources, nullable, pd_parser, EhgkPageContainer;
+  Classes, SysUtils, LResources, nullable, pd_parser, EhgkPageContainer,
+  EhgkPageList;
 
 type
   TEhgkParseErrorEvent = procedure(Sender: TObject; const Msg: string) of object;
@@ -16,7 +17,7 @@ type
     FFileName: String;
     FPageContainer: TEhgkPageContainer;
     FLastError: TNullableString;
-    FOnParsed: TNotifyEvent;
+    FOnLoaded: TNotifyEvent;
     FOnError: TEhgkParseErrorEvent;
     procedure SetFileName(const AValue: String);
     procedure SetPageContainer(AValue: TEhgkPageContainer);
@@ -28,7 +29,7 @@ type
   published
     property FileName: String read FFileName write SetFileName;
     property PageContainer: TEhgkPageContainer read FPageContainer write SetPageContainer;
-    property OnParsed: TNotifyEvent read FOnParsed write FOnParsed;
+    property OnLoaded: TNotifyEvent read FOnLoaded write FOnLoaded;
     property OnError: TEhgkParseErrorEvent read FOnError write FOnError;
   end;
 
@@ -58,7 +59,7 @@ end;
 
 function TEhgkFileLoader.Load: Boolean;
 var
-  TempPages: TPagesList;
+  TempPages: TEhgkPageList;
   i: Integer;
 begin
   Result := False;
@@ -85,7 +86,7 @@ begin
     Exit;
   end;
 
-  TempPages := TPagesList.Create;
+  TempPages := TEhgkPageList.Create;
   try
     try
       Result := ParsePages(FFileName, TempPages);
@@ -97,12 +98,10 @@ begin
       end;
 
       // Container is always cleared before filling
-      // TODO FPageContainer.Clear;
+      FPageContainer.Load(TempPages);
 
-      for i := 0 to TempPages.Count - 1 do
-        // TODO FPageContainer.AddPage(TempPages[i]);
 
-      if Assigned(FOnParsed) then FOnParsed(Self);
+      if Assigned(FOnLoaded) then FOnLoaded(Self);
     except
       on E: Exception do
       begin

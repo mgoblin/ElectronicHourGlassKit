@@ -50,6 +50,10 @@
         <Filename Value="pd_parser.pas"/>
         <UnitName Value="pd_parser"/>
       </Item>
+      <Item>
+        <Filename Value="ehgkpagelist.pas"/>
+        <UnitName Value="ehgkpagelist"/>
+      </Item>
     </Files>
     <RequiredPkgs>
       <Item>
