@@ -174,6 +174,17 @@ type
     }
     procedure Clear; virtual;
 
+    {
+     Replaces all pages in the container with new pages created from the
+     provided list. Each source page is copied by value — only the Value
+     field is transferred; the original page objects are not modified or freed.
+
+     The container's existing pages are cleared and new ones are created. If
+     the source list is empty, the container is initialized with MinPages
+     (one) blank page. If the source list exceeds MaxPageCount,
+     TContainerFullError is raised. BeforePageDelete and AfterPageDelete
+     events are not fired for the removed pages.
+    }
     procedure Load(pagesList: TEhgkPageList); virtual;
 
     {
@@ -317,6 +328,12 @@ type
     }
     procedure Clear; override;
 
+    {
+     Replaces all pages with new pages from the provided list and resets
+     CurrentPageIndex to zero. Fires OnPageIndexChange only when the current
+     index was not already zero. BeforePageDelete and AfterPageDelete events
+     are not fired for the removed pages.
+    }
     procedure Load(pagesList: TEhgkPageList); override;
 
     {
