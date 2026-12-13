@@ -81,9 +81,33 @@ type
     procedure TestCurrentIndexOnDeleteWithIndexEqualToCurrent;
     procedure TestCurrentIndexAfterAddThenDelete;
     procedure TestCurrentIndexOnDeletePreservesPageValue;
+
+    procedure TestClearSinglePage;
+    procedure TestClearMultiplePages;
+    procedure TestClearFiresPageIndexChangedWhenNotOnFirst;
+    procedure TestClearDoesNotFirePageIndexChangedWhenOnFirst;
+    procedure TestClearResetsPageValue;
+    procedure TestClearFreesAllPages;
+    procedure TestClearPreservesContainerName;
+    procedure TestClearDoesNotFireDeleteEvents;
   end;
 
 implementation
+
+type
+  TPageDestructionObserver = class(TComponent)
+  public
+    DestroyedPageCount: Integer;
+    procedure Notification(AComponent: TComponent; Operation: TOperation); override;
+  end;
+
+procedure TPageDestructionObserver.Notification(AComponent: TComponent;
+  Operation: TOperation);
+begin
+  inherited Notification(AComponent, Operation);
+  if Operation = opRemove then
+    Inc(DestroyedPageCount);
+end;
 
 { TEhgkPageNavigatableContainerTestCase }
 
@@ -831,6 +855,143 @@ begin
   );
 end;
 
+
+procedure TEhgkPageNavigatableContainerTestCase.TestClearSinglePage;
+var
+  OriginalPage: TEhgkPage;
+begin
+  OriginalPage := PageContainer.Page[0];
+
+  FPageIndexChangedHandlerCalled := False;
+  PageContainer.Clear;
+
+  AssertEquals('Page count after clear must be 1', 1, PageContainer.PageCount);
+  AssertNotNull('Page[0] after clear must not be Nil', PageContainer.Page[0]);
+  AssertEquals('Page[0] value after clear must be 0', 0,
+    PageContainer.Page[0].Value);
+  AssertEquals('CurrentPageIndex should be 0', 0,
+    PageContainer.CurrentPageIndex);
+  AssertFalse('Page index change event should not be called',
+    FPageIndexChangedHandlerCalled);
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestClearMultiplePages;
+begin
+  PageContainer.AddPage;
+  PageContainer.AddPage;
+  PageContainer.AddPage;
+  PageContainer.CurrentPageIndex := 3;
+  AssertEquals('Page count before clear must be 4', 4,
+    PageContainer.PageCount);
+
+  FPageIndexChangedHandlerCalled := False;
+  PageContainer.Clear;
+
+  AssertEquals('Page count after clear must be 1', 1,
+    PageContainer.PageCount);
+  AssertEquals('CurrentPageIndex after clear must be 0', 0,
+    PageContainer.CurrentPageIndex);
+  AssertTrue('Page index change event must be called when clearing from non-first page',
+    FPageIndexChangedHandlerCalled);
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestClearFiresPageIndexChangedWhenNotOnFirst;
+begin
+  PageContainer.AddPage;
+  PageContainer.AddPage;
+  PageContainer.CurrentPageIndex := 2;
+  FPageIndexChangedHandlerCalled := False;
+
+  PageContainer.Clear;
+
+  AssertTrue('Page index change event must be fired',
+    FPageIndexChangedHandlerCalled);
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestClearDoesNotFirePageIndexChangedWhenOnFirst;
+begin
+  PageContainer.AddPage;
+  PageContainer.AddPage;
+  PageContainer.CurrentPageIndex := 0;
+  FPageIndexChangedHandlerCalled := False;
+
+  PageContainer.Clear;
+
+  AssertFalse('Page index change event must not be fired when already on first page',
+    FPageIndexChangedHandlerCalled);
+  AssertEquals('CurrentPageIndex must remain 0', 0,
+    PageContainer.CurrentPageIndex);
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestClearResetsPageValue;
+begin
+  PageContainer.AddPage;
+  PageContainer.AddPage;
+  PageContainer.Page[0].Value := 100;
+  PageContainer.Page[1].Value := 200;
+  PageContainer.Page[2].Value := 300;
+
+  PageContainer.Clear;
+
+  AssertEquals('Page[0] value after clear must be 0 (all LEDs off)', 0,
+    PageContainer.Page[0].Value);
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestClearFreesAllPages;
+var
+  Observer: TPageDestructionObserver;
+  Index: Integer;
+  FreedPageCount: Integer;
+begin
+  Observer := TPageDestructionObserver.Create(Nil);
+  try
+    PageContainer.AddPage;
+    PageContainer.AddPage;
+    AssertEquals('Page count before clear must be 3', 3,
+      PageContainer.PageCount);
+
+    for Index := 0 to PageContainer.PageCount - 1 do
+      PageContainer.Page[Index].FreeNotification(Observer);
+
+    FreedPageCount := Observer.DestroyedPageCount;
+
+    PageContainer.Clear;
+
+    AssertEquals('Clear must free all existing pages',
+      FreedPageCount + 3, Observer.DestroyedPageCount);
+  finally
+    Observer.Free;
+  end;
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestClearPreservesContainerName;
+begin
+  PageContainer.AddPage;
+  PageContainer.AddPage;
+
+  PageContainer.Clear;
+
+  AssertEquals('Container name must be preserved after clear',
+    'PageContainer1', PageContainer.Name);
+  AssertEquals('Container class must be TEhgkPageNavigatableContainer',
+    'TEhgkPageNavigatableContainer', PageContainer.ClassName);
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestClearDoesNotFireDeleteEvents;
+begin
+  PageContainer.AddPage;
+  PageContainer.AddPage;
+
+  FAfterDeletePageHandlerCalled := False;
+  FBeforeDeletePageHandlerCalled := False;
+
+  PageContainer.Clear;
+
+  AssertFalse('BeforePageDelete event must not be fired',
+    FBeforeDeletePageHandlerCalled);
+  AssertFalse('AfterPageDelete event must not be fired',
+    FAfterDeletePageHandlerCalled);
+end;
 
 initialization
 
