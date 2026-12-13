@@ -90,6 +90,16 @@ type
     procedure TestClearFreesAllPages;
     procedure TestClearPreservesContainerName;
     procedure TestClearDoesNotFireDeleteEvents;
+
+    procedure TestLoadSinglePage;
+    procedure TestLoadMultiplePages;
+    procedure TestLoadEmptyList;
+    procedure TestLoadToFull;
+    procedure TestLoadFiresPageIndexChangedWhenNotOnFirst;
+    procedure TestLoadDoesNotFirePageIndexChangedWhenOnFirst;
+    procedure TestLoadFreesAllPages;
+    procedure TestLoadPreservesContainerName;
+    procedure TestLoadDoesNotFireDeleteEvents;
   end;
 
 implementation
@@ -991,6 +1001,255 @@ begin
     FBeforeDeletePageHandlerCalled);
   AssertFalse('AfterPageDelete event must not be fired',
     FAfterDeletePageHandlerCalled);
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestLoadSinglePage;
+var
+  Source: TEhgkPageList;
+  SourcePage: TEhgkPage;
+begin
+  Source := TEhgkPageList.Create(False);
+  try
+    Source.Add(TEhgkPage.Create(Nil));
+    SourcePage := Source[0];
+    SourcePage.Value := 42;
+
+    PageContainer.AddPage;
+    PageContainer.CurrentPageIndex := 1;
+    FPageIndexChangedHandlerCalled := False;
+
+    PageContainer.Load(Source);
+
+    AssertEquals('Page count after load must be 1', 1, PageContainer.PageCount);
+    AssertEquals('Page[0] value must be 42', 42, PageContainer.Page[0].Value);
+    AssertEquals('CurrentPageIndex must be 0', 0,
+      PageContainer.CurrentPageIndex);
+  finally
+    Source[0].Free;
+    Source.Free;
+  end;
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestLoadMultiplePages;
+var
+  Source: TEhgkPageList;
+  i: Integer;
+begin
+  Source := TEhgkPageList.Create(False);
+  try
+    for i := 0 to 4 do
+    begin
+      Source.Add(TEhgkPage.Create(Nil));
+      Source[i].Value := i * 10;
+    end;
+
+    PageContainer.AddPage;
+    PageContainer.AddPage;
+    PageContainer.CurrentPageIndex := 2;
+    FPageIndexChangedHandlerCalled := False;
+
+    PageContainer.Load(Source);
+
+    AssertEquals('Page count after load must be 5', 5, PageContainer.PageCount);
+    AssertEquals('CurrentPageIndex must be 0', 0,
+      PageContainer.CurrentPageIndex);
+    AssertTrue('Page index change event must be fired',
+      FPageIndexChangedHandlerCalled);
+    for i := 0 to 4 do
+      AssertEquals(Format('Page[%d] value must be %d', [i, i * 10]), i * 10,
+        PageContainer.Page[i].Value);
+  finally
+    for i := 0 to Source.Count - 1 do
+      Source[i].Free;
+    Source.Free;
+  end;
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestLoadEmptyList;
+var
+  Source: TEhgkPageList;
+begin
+  Source := TEhgkPageList.Create(False);
+  try
+    PageContainer.AddPage;
+    PageContainer.AddPage;
+    PageContainer.CurrentPageIndex := 2;
+    FPageIndexChangedHandlerCalled := False;
+
+    PageContainer.Load(Source);
+
+    AssertEquals('Page count after loading empty list must be 1', 1,
+      PageContainer.PageCount);
+    AssertEquals('Page[0] value must be 0', 0, PageContainer.Page[0].Value);
+    AssertEquals('CurrentPageIndex must be 0', 0,
+      PageContainer.CurrentPageIndex);
+    AssertTrue('Page index change event must be fired',
+      FPageIndexChangedHandlerCalled);
+  finally
+    Source.Free;
+  end;
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestLoadToFull;
+var
+  Source: TEhgkPageList;
+  i: Integer;
+begin
+  Source := TEhgkPageList.Create(False);
+  try
+    for i := 0 to TEhgkPageContainer.MaxPageCount - 1 do
+      Source.Add(TEhgkPage.Create(Nil));
+
+    PageContainer.Load(Source);
+
+    AssertEquals('Page count must equal MaxPageCount',
+      TEhgkPageContainer.MaxPageCount, PageContainer.PageCount);
+
+    Source.Add(TEhgkPage.Create(Nil));
+    try
+      PageContainer.Load(Source);
+      Fail('TContainerFullError must be raised');
+    except
+      on E: TContainerFullError do
+        AssertEquals('Wrong error message',
+          'Page list is too large to load', E.Message);
+      on E: Exception do
+        Fail(Format('TContainerFullError must be raised but %s raised',
+          [E.QualifiedClassName]));
+    end;
+  finally
+    for i := 0 to Source.Count - 1 do
+      Source[i].Free;
+    Source.Free;
+  end;
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestLoadFiresPageIndexChangedWhenNotOnFirst;
+var
+  Source: TEhgkPageList;
+begin
+  Source := TEhgkPageList.Create(False);
+  try
+    Source.Add(TEhgkPage.Create(Nil));
+    Source[0].Value := 1;
+
+    PageContainer.AddPage;
+    PageContainer.AddPage;
+    PageContainer.CurrentPageIndex := 2;
+    FPageIndexChangedHandlerCalled := False;
+
+    PageContainer.Load(Source);
+
+    AssertTrue('Page index change event must be fired',
+      FPageIndexChangedHandlerCalled);
+  finally
+    Source[0].Free;
+    Source.Free;
+  end;
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestLoadDoesNotFirePageIndexChangedWhenOnFirst;
+var
+  Source: TEhgkPageList;
+begin
+  Source := TEhgkPageList.Create(False);
+  try
+    Source.Add(TEhgkPage.Create(Nil));
+    Source[0].Value := 1;
+
+    PageContainer.CurrentPageIndex := 0;
+    FPageIndexChangedHandlerCalled := False;
+
+    PageContainer.Load(Source);
+
+    AssertFalse('Page index change event must not be fired when already on first',
+      FPageIndexChangedHandlerCalled);
+    AssertEquals('CurrentPageIndex must remain 0', 0,
+      PageContainer.CurrentPageIndex);
+  finally
+    Source[0].Free;
+    Source.Free;
+  end;
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestLoadFreesAllPages;
+var
+  Observer: TPageDestructionObserver;
+  Source: TEhgkPageList;
+  FreedCount: Integer;
+  i: Integer;
+begin
+  Observer := TPageDestructionObserver.Create(Nil);
+  Source := TEhgkPageList.Create(False);
+  try
+    PageContainer.AddPage;
+    PageContainer.AddPage;
+
+    for i := 0 to PageContainer.PageCount - 1 do
+      PageContainer.Page[i].FreeNotification(Observer);
+
+    FreedCount := Observer.DestroyedPageCount;
+
+    Source.Add(TEhgkPage.Create(Nil));
+    Source[0].Value := 7;
+
+    PageContainer.Load(Source);
+
+    AssertEquals('Three existing pages must be freed',
+      FreedCount + 3, Observer.DestroyedPageCount);
+  finally
+    Source[0].Free;
+    Source.Free;
+    Observer.Free;
+  end;
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestLoadPreservesContainerName;
+var
+  Source: TEhgkPageList;
+begin
+  Source := TEhgkPageList.Create(False);
+  try
+    Source.Add(TEhgkPage.Create(Nil));
+    Source[0].Value := 1;
+
+    PageContainer.Load(Source);
+
+    AssertEquals('Container name must be preserved after load',
+      'PageContainer1', PageContainer.Name);
+    AssertEquals('Container class must be TEhgkPageNavigatableContainer',
+      'TEhgkPageNavigatableContainer', PageContainer.ClassName);
+  finally
+    Source[0].Free;
+    Source.Free;
+  end;
+end;
+
+procedure TEhgkPageNavigatableContainerTestCase.TestLoadDoesNotFireDeleteEvents;
+var
+  Source: TEhgkPageList;
+begin
+  PageContainer.AddPage;
+  PageContainer.AddPage;
+
+  FAfterDeletePageHandlerCalled := False;
+  FBeforeDeletePageHandlerCalled := False;
+
+  Source := TEhgkPageList.Create(False);
+  try
+    Source.Add(TEhgkPage.Create(Nil));
+    Source[0].Value := 5;
+
+    PageContainer.Load(Source);
+
+    AssertFalse('BeforePageDelete event must not be fired',
+      FBeforeDeletePageHandlerCalled);
+    AssertFalse('AfterPageDelete event must not be fired',
+      FAfterDeletePageHandlerCalled);
+  finally
+    Source[0].Free;
+    Source.Free;
+  end;
 end;
 
 initialization
