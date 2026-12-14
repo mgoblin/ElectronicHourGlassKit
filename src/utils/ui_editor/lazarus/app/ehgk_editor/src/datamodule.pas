@@ -15,7 +15,6 @@ type
   TMainDataModule = class(TDataModule)
     EhgkFileLoader: TEhgkFileLoader;
     LazSerial: TLazSerial;
-    OpenDialog: TOpenDialog;
     PageContainer: TEhgkPageNavigatableContainer;
     procedure LazSerialRxData(Sender: TObject);
   private

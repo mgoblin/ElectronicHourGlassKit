@@ -38,8 +38,4 @@ object MainDataModule: TMainDataModule
     Left = 448
     Top = 24
   end
-  object OpenDialog: TOpenDialog
-    Left = 624
-    Top = 24
-  end
 end

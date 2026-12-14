@@ -21,8 +21,7 @@
         <UnitName Value="Main"/>
         <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="10"/>
-        <CursorPos X="10" Y="24"/>
+        <CursorPos X="58" Y="9"/>
         <UsageCount Value="52"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -35,7 +34,7 @@
         <ResourceBaseClass Value="DataModule"/>
         <UnitName Value="DataModule"/>
         <TopLine Value="7"/>
-        <CursorPos X="9" Y="23"/>
+        <CursorPos X="9" Y="22"/>
         <UsageCount Value="52"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -314,11 +313,10 @@
       <Unit>
         <Filename Value="/usr/share/fpcsrc/3.2.2/packages/fv/src/menus.pas"/>
         <UnitName Value="Menus"/>
-        <EditorIndex Value="2"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="317"/>
         <CursorPos Y="328"/>
         <UsageCount Value="10"/>
-        <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="main.lfm"/>
@@ -332,7 +330,7 @@
     <Debugger>
       <Backend Value="{0BBD7FF9-8EF4-4034-B203-24A74C72370E}"/>
     </Debugger>
-    <JumpHistory HistoryIndex="7">
+    <JumpHistory HistoryIndex="14">
       <Position>
         <Filename Value="datamodule.pas"/>
         <Caret Line="20" TopLine="18"/>
@@ -364,6 +362,34 @@
       <Position>
         <Filename Value="main.pas"/>
         <Caret Line="24" Column="10" TopLine="10"/>
+      </Position>
+      <Position>
+        <Filename Value="main.pas"/>
+        <Caret Column="58"/>
+      </Position>
+      <Position>
+        <Filename Value="main.pas"/>
+        <Caret Line="9" Column="54"/>
+      </Position>
+      <Position>
+        <Filename Value="main.pas"/>
+        <Caret Column="58"/>
+      </Position>
+      <Position>
+        <Filename Value="main.pas"/>
+        <Caret Line="9" Column="56"/>
+      </Position>
+      <Position>
+        <Filename Value="main.pas"/>
+        <Caret Column="10"/>
+      </Position>
+      <Position>
+        <Filename Value="datamodule.pas"/>
+        <Caret Line="23" Column="9" TopLine="7"/>
+      </Position>
+      <Position>
+        <Filename Value="main.pas"/>
+        <Caret Line="133" Column="58" TopLine="122"/>
       </Position>
     </JumpHistory>
     <RunParams>

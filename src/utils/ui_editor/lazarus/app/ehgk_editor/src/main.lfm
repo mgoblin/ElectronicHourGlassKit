@@ -466,9 +466,12 @@ object MainForm: TMainForm
     object FileOpenAction: TFileOpen
       Category = 'File'
       Caption = '&Open ...'
+      Dialog.Title = 'Open pages definition file'
       Dialog.DefaultExt = '.pd'
+      Dialog.Filter = 'Pages definition|*.pd'
       Hint = 'Open'
       ShortCut = 16463
+      OnAccept = FileOpenActionAccept
     end
   end
 end

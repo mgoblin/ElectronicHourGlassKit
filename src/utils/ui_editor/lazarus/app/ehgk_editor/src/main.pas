@@ -82,6 +82,7 @@ type
     FormPopupMenu: TPopupMenu;
     SerialPortsListBox: TListBox;
     procedure ButtonViewClick(Sender: TObject);
+    procedure FileOpenActionAccept(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure OpenSerialPortButtonClick(Sender: TObject);
   private
@@ -125,6 +126,11 @@ begin
       end;
     end;
   end;
+end;
+
+procedure TMainForm.FileOpenActionAccept(Sender: TObject);
+begin
+  ShowMessage('Выбран файл: ' + FileOpenAction.Dialog.FileName);
 end;
 
 procedure TMainForm.FormCreate(Sender: TObject);
