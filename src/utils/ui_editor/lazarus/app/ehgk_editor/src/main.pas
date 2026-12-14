@@ -134,14 +134,14 @@ const
 begin
   if SerialPortsListBox.ItemIndex >= 0 then
   begin
-    MainDataModule.LazSerial1.Device := SerialPortsListBox.Items[SerialPortsListBox.ItemIndex];
+    MainDataModule.LazSerial.Device := SerialPortsListBox.Items[SerialPortsListBox.ItemIndex];
 
-    MainDataModule.LazSerial1.Open;
+    MainDataModule.LazSerial.Open;
 
     try
-       MainDataModule.LazSerial1.WriteData(Hello);
+       MainDataModule.LazSerial.WriteData(Hello);
     finally
-      MainDataModule.LazSerial1.Close;
+      MainDataModule.LazSerial.Close;
     end;
   end
   else

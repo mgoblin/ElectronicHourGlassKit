@@ -5,16 +5,19 @@ unit DataModule;
 interface
 
 uses
-  Classes, SysUtils, Dialogs, LazSerial, EhgkPage, EhgkPageContainer;
+  Classes, SysUtils, Dialogs, LazSerial, EhgkPage, EhgkPageContainer,
+  EhgkFileLoader;
 
 type
 
   { TMainDataModule }
 
   TMainDataModule = class(TDataModule)
-    LazSerial1: TLazSerial;
+    EhgkFileLoader: TEhgkFileLoader;
+    LazSerial: TLazSerial;
+    OpenDialog: TOpenDialog;
     PageContainer: TEhgkPageNavigatableContainer;
-    procedure LazSerial1RxData(Sender: TObject);
+    procedure LazSerialRxData(Sender: TObject);
   private
 
   public
@@ -30,9 +33,9 @@ implementation
 
 { TMainDataModule }
 
-procedure TMainDataModule.LazSerial1RxData(Sender: TObject);
+procedure TMainDataModule.LazSerialRxData(Sender: TObject);
 begin
-  ShowMessage(LazSerial1.ReadData);
+  ShowMessage(LazSerial.ReadData);
 end;
 
 end.

@@ -1,15 +1,15 @@
 object MainDataModule: TMainDataModule
   OldCreateOrder = False
   Height = 176
-  HorizontalOffset = 248
-  VerticalOffset = 177
-  Width = 363
+  HorizontalOffset = 0
+  VerticalOffset = 0
+  Width = 734
   object PageContainer: TEhgkPageNavigatableContainer
     CurrentPageIndex = 0
-    Left = 168
+    Left = 248
     Top = 24
   end
-  object LazSerial1: TLazSerial
+  object LazSerial: TLazSerial
     Active = False
     BaudRate = br115200
     DataBits = db8bits
@@ -30,8 +30,16 @@ object MainDataModule: TMainDataModule
     SynSer.NonBlock = False
     Device = '/dev/ttyS0'
     RcvLineCRLF = False
-    OnRxData = LazSerial1RxData
-    Left = 168
-    Top = 96
+    OnRxData = LazSerialRxData
+    Left = 72
+    Top = 24
+  end
+  object EhgkFileLoader: TEhgkFileLoader
+    Left = 448
+    Top = 24
+  end
+  object OpenDialog: TOpenDialog
+    Left = 624
+    Top = 24
   end
 end
