@@ -13,10 +13,11 @@ type
   { TMainForm }
 
   TMainForm = class(TForm)
+    OpenPopupItem: TMenuItem;
     OpenSerialPortButton: TButton;
     ButtonView: TButton;
     EditPageValue: TEdit;
-    MainMenu: TMainMenu;
+    FormMainMenu: TMainMenu;
     FileMenuItem: TMenuItem;
     MenuItem1: TMenuItem;
     LED29: TSimplifiedLed;
@@ -62,7 +63,7 @@ type
     LED9: TSimplifiedLed;
     LED27: TSimplifiedLed;
     LED28: TSimplifiedLed;
-    OpenMenuItem: TSimplifiedLed;
+    LED1: TSimplifiedLed;
     LED2: TSimplifiedLed;
     LED3: TSimplifiedLed;
     LED4: TSimplifiedLed;
@@ -76,6 +77,7 @@ type
     LED14: TSimplifiedLed;
     LED15: TSimplifiedLed;
     LED16: TSimplifiedLed;
+    FormPopupMenu: TPopupMenu;
     SerialPortsListBox: TListBox;
     procedure ButtonViewClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);

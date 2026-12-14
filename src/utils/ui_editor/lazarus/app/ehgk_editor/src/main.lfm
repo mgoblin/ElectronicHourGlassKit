@@ -3,13 +3,14 @@ object MainForm: TMainForm
   Height = 542
   Top = 177
   Width = 446
-  ActiveControl = OpenMenuItem
+  ActiveControl = LED1
   Caption = 'EHGK Editor'
   ClientHeight = 542
   ClientWidth = 446
-  Menu = MainMenu
+  Menu = FormMainMenu
+  PopupMenu = FormPopupMenu
   OnCreate = FormCreate
-  object OpenMenuItem: TSimplifiedLed
+  object LED1: TSimplifiedLed
     Left = 10
     Height = 32
     Top = 10
@@ -442,14 +443,21 @@ object MainForm: TMainForm
     TabOrder = 60
     OnClick = OpenSerialPortButtonClick
   end
-  object MainMenu: TMainMenu
+  object FormMainMenu: TMainMenu
     Left = 336
-    Top = 88
+    Top = 100
     object FileMenuItem: TMenuItem
       Caption = 'File'
       object MenuItem1: TMenuItem
         Caption = 'Open'
       end
+    end
+  end
+  object FormPopupMenu: TPopupMenu
+    Left = 336
+    Top = 30
+    object OpenPopupItem: TMenuItem
+      Caption = 'Open'
     end
   end
 end
