@@ -444,20 +444,30 @@ object MainForm: TMainForm
     OnClick = OpenSerialPortButtonClick
   end
   object FormMainMenu: TMainMenu
-    Left = 336
-    Top = 100
+    Left = 300
+    Top = 200
     object FileMenuItem: TMenuItem
       Caption = 'File'
       object MenuItem1: TMenuItem
-        Caption = 'Open'
+        Action = FileOpenAction
       end
     end
   end
   object FormPopupMenu: TPopupMenu
-    Left = 336
-    Top = 30
+    Left = 300
+    Top = 150
     object OpenPopupItem: TMenuItem
-      Caption = 'Open'
+      Action = FileOpenAction
+    end
+  end
+  object FormActionList: TActionList
+    Left = 300
+    Top = 100
+    object FileOpenAction: TFileOpen
+      Category = 'File'
+      Caption = '&Open ...'
+      Hint = 'Open'
+      ShortCut = 16463
     end
   end
 end

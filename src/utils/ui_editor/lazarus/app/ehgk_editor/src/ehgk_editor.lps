@@ -22,7 +22,7 @@
         <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
         <TopLine Value="10"/>
-        <CursorPos X="10" Y="22"/>
+        <CursorPos X="10" Y="24"/>
         <UsageCount Value="52"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -314,16 +314,17 @@
       <Unit>
         <Filename Value="/usr/share/fpcsrc/3.2.2/packages/fv/src/menus.pas"/>
         <UnitName Value="Menus"/>
-        <EditorIndex Value="-1"/>
-        <TopLine Value="63"/>
-        <CursorPos X="11" Y="74"/>
+        <EditorIndex Value="2"/>
+        <TopLine Value="317"/>
+        <CursorPos Y="328"/>
         <UsageCount Value="10"/>
+        <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="main.lfm"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="436"/>
-        <CursorPos X="14" Y="447"/>
+        <TopLine Value="445"/>
+        <CursorPos X="14" Y="465"/>
         <UsageCount Value="10"/>
         <DefaultSyntaxHighlighter Value="LFM"/>
       </Unit>
@@ -331,7 +332,7 @@
     <Debugger>
       <Backend Value="{0BBD7FF9-8EF4-4034-B203-24A74C72370E}"/>
     </Debugger>
-    <JumpHistory HistoryIndex="4">
+    <JumpHistory HistoryIndex="7">
       <Position>
         <Filename Value="datamodule.pas"/>
         <Caret Line="20" TopLine="18"/>
@@ -351,6 +352,18 @@
       <Position>
         <Filename Value="main.pas"/>
         <Caret Line="79" Column="18" TopLine="68"/>
+      </Position>
+      <Position>
+        <Filename Value="main.pas"/>
+        <Caret Line="22" Column="10" TopLine="10"/>
+      </Position>
+      <Position>
+        <Filename Value="main.pas"/>
+        <Caret Line="23" Column="10" TopLine="10"/>
+      </Position>
+      <Position>
+        <Filename Value="main.pas"/>
+        <Caret Line="24" Column="10" TopLine="10"/>
       </Position>
     </JumpHistory>
     <RunParams>

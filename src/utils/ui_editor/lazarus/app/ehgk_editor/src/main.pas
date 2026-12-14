@@ -6,13 +6,15 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Menus,
-  StdCtrls, DataModule, SimplifiedLed;
+  StdCtrls, ActnList, DataModule, SimplifiedLed, StdActns;
 
 type
 
   { TMainForm }
 
   TMainForm = class(TForm)
+    FileOpenAction: TFileOpen;
+    FormActionList: TActionList;
     OpenPopupItem: TMenuItem;
     OpenSerialPortButton: TButton;
     ButtonView: TButton;

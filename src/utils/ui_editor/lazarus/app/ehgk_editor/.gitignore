@@ -13,3 +13,5 @@ test/lib/*
 test/units
 
 test/led_unittests
+
+app/ehgk_editor/src/ehgk_editor
