@@ -5,7 +5,7 @@ unit Main;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Menus,
   StdCtrls, DataModule, SimplifiedLed;
 
 type
@@ -16,6 +16,9 @@ type
     OpenSerialPortButton: TButton;
     ButtonView: TButton;
     EditPageValue: TEdit;
+    MainMenu: TMainMenu;
+    FileMenuItem: TMenuItem;
+    MenuItem1: TMenuItem;
     LED29: TSimplifiedLed;
     LED30: TSimplifiedLed;
     LED31: TSimplifiedLed;
@@ -59,7 +62,7 @@ type
     LED9: TSimplifiedLed;
     LED27: TSimplifiedLed;
     LED28: TSimplifiedLed;
-    LED1: TSimplifiedLed;
+    OpenMenuItem: TSimplifiedLed;
     LED2: TSimplifiedLed;
     LED3: TSimplifiedLed;
     LED4: TSimplifiedLed;
