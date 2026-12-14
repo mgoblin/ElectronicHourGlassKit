@@ -466,6 +466,7 @@ object MainForm: TMainForm
     object FileOpenAction: TFileOpen
       Category = 'File'
       Caption = '&Open ...'
+      Dialog.DefaultExt = '.pd'
       Hint = 'Open'
       ShortCut = 16463
     end
