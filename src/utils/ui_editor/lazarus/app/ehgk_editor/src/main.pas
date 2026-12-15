@@ -79,11 +79,11 @@ type
     FormPopupMenu: TPopupMenu;
     procedure ButtonViewClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
+
   private
-    procedure LoadLedsFromContainer;
 
   public
-
+    procedure LoadLedsFromContainer;
   end;
 
 var
@@ -137,7 +137,7 @@ var
   Led: TSimplifiedLed;
   Page: TEhgkPage;
 begin
-  Page := MainDataModule.PageContainer.Page[0];
+  Page := MainDataModule.PageContainer.Page[MainDataModule.PageContainer.CurrentPageIndex];
   for LedNumber in [1 .. EHGK_LED_COUNT_MAX] do
   begin
     Component := FindComponent(Format('%s%u', [NamePrefix, LedNumber]));

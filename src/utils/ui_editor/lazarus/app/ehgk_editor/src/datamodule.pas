@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Dialogs, EhgkPage, EhgkPageContainer,
-  EhgkFileLoader, ActnList, StdActns;
+  EhgkFileLoader, ActnList, StdActns, LCLType;
 
 type
 
@@ -31,6 +31,8 @@ implementation
 
 {$R *.lfm}
 
+uses Main;
+
 { TMainDataModule }
 
 procedure TMainDataModule.PdFileOpenAccept(Sender: TObject);
@@ -38,11 +40,11 @@ begin
   EhgkFileLoader.FileName := PdFileOpen.Dialog.FileName;
   if EhgkFileLoader.Load then
   begin
-    ShowMessage(IntToStr(PageContainer.PageCount));
+    Main.MainForm.LoadLedsFromContainer;
   end
   else
   begin
-    // Show EhgkFileLoader.LastError
+    MessageDlg(EhgkFileLoader.LastError, mtError, [mbOK], 0);
   end;
 end;
 
