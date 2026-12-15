@@ -1,14 +1,15 @@
 object MainForm: TMainForm
-  Left = 248
+  Left = 0
   Height = 542
-  Top = 177
+  Top = 0
   Width = 446
   ActiveControl = LED1
   Caption = 'EHGK Editor'
-  ClientHeight = 542
-  ClientWidth = 446
+  ClientHeight = 209
+  ClientWidth = 320
   Menu = FormMainMenu
   PopupMenu = FormPopupMenu
+  LCLVersion = '4.0.0.4'
   OnCreate = FormCreate
   object LED1: TSimplifiedLed
     Left = 10
@@ -425,53 +426,21 @@ object MainForm: TMainForm
     Width = 80
     TabOrder = 58
   end
-  object SerialPortsListBox: TListBox
-    Left = 166
-    Height = 80
-    Top = 280
-    Width = 244
-    ItemHeight = 0
-    TabOrder = 59
-    OnDblClick = OpenSerialPortButtonClick
-  end
-  object OpenSerialPortButton: TButton
-    Left = 256
-    Height = 25
-    Top = 370
-    Width = 75
-    Caption = 'Open'
-    TabOrder = 60
-    OnClick = OpenSerialPortButtonClick
-  end
   object FormMainMenu: TMainMenu
-    Left = 300
-    Top = 200
+    Left = 296
+    Top = 128
     object FileMenuItem: TMenuItem
       Caption = 'File'
-      object MenuItem1: TMenuItem
-        Action = FileOpenAction
+      object OpenMenuItem: TMenuItem
+        Action = MainDataModule.PdFileOpen
       end
     end
   end
   object FormPopupMenu: TPopupMenu
-    Left = 300
-    Top = 150
+    Left = 296
+    Top = 56
     object OpenPopupItem: TMenuItem
-      Action = FileOpenAction
-    end
-  end
-  object FormActionList: TActionList
-    Left = 300
-    Top = 100
-    object FileOpenAction: TFileOpen
-      Category = 'File'
-      Caption = '&Open ...'
-      Dialog.Title = 'Open pages definition file'
-      Dialog.DefaultExt = '.pd'
-      Dialog.Filter = 'Pages definition|*.pd'
-      Hint = 'Open'
-      ShortCut = 16463
-      OnAccept = FileOpenActionAccept
+      Action = MainDataModule.PdFileOpen
     end
   end
 end

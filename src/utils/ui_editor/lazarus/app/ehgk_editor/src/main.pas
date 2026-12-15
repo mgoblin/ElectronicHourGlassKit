@@ -6,22 +6,19 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Menus,
-  StdCtrls, ActnList, DataModule, SimplifiedLed, StdActns;
+  StdCtrls, ActnList, DataModule, SimplifiedLed;
 
 type
 
   { TMainForm }
 
   TMainForm = class(TForm)
-    FileOpenAction: TFileOpen;
-    FormActionList: TActionList;
     OpenPopupItem: TMenuItem;
-    OpenSerialPortButton: TButton;
     ButtonView: TButton;
     EditPageValue: TEdit;
     FormMainMenu: TMainMenu;
     FileMenuItem: TMenuItem;
-    MenuItem1: TMenuItem;
+    OpenMenuItem: TMenuItem;
     LED29: TSimplifiedLed;
     LED30: TSimplifiedLed;
     LED31: TSimplifiedLed;
@@ -80,14 +77,10 @@ type
     LED15: TSimplifiedLed;
     LED16: TSimplifiedLed;
     FormPopupMenu: TPopupMenu;
-    SerialPortsListBox: TListBox;
     procedure ButtonViewClick(Sender: TObject);
-    procedure FileOpenActionAccept(Sender: TObject);
     procedure FormCreate(Sender: TObject);
-    procedure OpenSerialPortButtonClick(Sender: TObject);
   private
     procedure LoadLedsFromContainer;
-    procedure LoadSerialPortsList;
 
   public
 
@@ -101,7 +94,7 @@ implementation
 {$R *.lfm}
 
 uses
-  EhgkPage, LazSynaSer;
+  EhgkPage;
 
 { TMainForm }
 
@@ -128,39 +121,11 @@ begin
   end;
 end;
 
-procedure TMainForm.FileOpenActionAccept(Sender: TObject);
-begin
-  ShowMessage('Выбран файл: ' + FileOpenAction.Dialog.FileName);
-end;
-
 procedure TMainForm.FormCreate(Sender: TObject);
 begin
   MainDataModule.PageContainer.Page[0].Value := 0;
   EditPageValue.Text := UIntToStr(MainDataModule.PageContainer.Page[0].Value);
   LoadLedsFromContainer;
-  LoadSerialPortsList;
-end;
-
-procedure TMainForm.OpenSerialPortButtonClick(Sender: TObject);
-const
-  Hello: String = 'Hello';
-begin
-  if SerialPortsListBox.ItemIndex >= 0 then
-  begin
-    MainDataModule.LazSerial.Device := SerialPortsListBox.Items[SerialPortsListBox.ItemIndex];
-
-    MainDataModule.LazSerial.Open;
-
-    try
-       MainDataModule.LazSerial.WriteData(Hello);
-    finally
-      MainDataModule.LazSerial.Close;
-    end;
-  end
-  else
-  begin
-    ShowMessage('Serial port not selected');
-  end;
 end;
 
 procedure TMainForm.LoadLedsFromContainer;
@@ -189,11 +154,6 @@ begin
       end;
     end;
   end;
-end;
-
-procedure TMainForm.LoadSerialPortsList;
-begin
-  SerialPortsListBox.Items.CommaText := GetSerialPortNames;
 end;
 
 end.

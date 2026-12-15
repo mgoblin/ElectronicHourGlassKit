@@ -6,36 +6,25 @@ object MainDataModule: TMainDataModule
   Width = 734
   object PageContainer: TEhgkPageNavigatableContainer
     CurrentPageIndex = 0
-    Left = 248
-    Top = 24
-  end
-  object LazSerial: TLazSerial
-    Active = False
-    BaudRate = br115200
-    DataBits = db8bits
-    Parity = pNone
-    FlowControl = fcNone
-    StopBits = sbOne
-    SynSer.Tag = 0
-    SynSer.Handle = -1
-    SynSer.RaiseExcept = False
-    SynSer.TestDSR = False
-    SynSer.TestCTS = False
-    SynSer.MaxLineLength = 0
-    SynSer.DeadlockTimeout = 30000
-    SynSer.LinuxLock = False
-    SynSer.ConvertLineEnd = False
-    SynSer.AtTimeout = 1000
-    SynSer.InterPacketTimeout = True
-    SynSer.NonBlock = False
-    Device = '/dev/ttyS0'
-    RcvLineCRLF = False
-    OnRxData = LazSerialRxData
-    Left = 72
-    Top = 24
+    Left = 80
+    Top = 96
   end
   object EhgkFileLoader: TEhgkFileLoader
-    Left = 448
+    PageContainer = PageContainer
+    Left = 272
     Top = 24
+  end
+  object MainActionList: TActionList
+    Left = 80
+    Top = 24
+    object PdFileOpen: TFileOpen
+      Category = 'File'
+      Caption = '&Open ...'
+      Dialog.Title = 'Open pages definition file'
+      Dialog.Filter = 'PD files|*.pd'
+      Hint = 'Open'
+      ShortCut = 16463
+      OnAccept = PdFileOpenAccept
+    end
   end
 end

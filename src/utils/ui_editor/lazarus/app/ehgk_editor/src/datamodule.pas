@@ -5,18 +5,19 @@ unit DataModule;
 interface
 
 uses
-  Classes, SysUtils, Dialogs, LazSerial, EhgkPage, EhgkPageContainer,
-  EhgkFileLoader;
+  Classes, SysUtils, Dialogs, EhgkPage, EhgkPageContainer,
+  EhgkFileLoader, ActnList, StdActns;
 
 type
 
   { TMainDataModule }
 
   TMainDataModule = class(TDataModule)
+    PdFileOpen: TFileOpen;
+    MainActionList: TActionList;
     EhgkFileLoader: TEhgkFileLoader;
-    LazSerial: TLazSerial;
     PageContainer: TEhgkPageNavigatableContainer;
-    procedure LazSerialRxData(Sender: TObject);
+    procedure PdFileOpenAccept(Sender: TObject);
   private
 
   public
@@ -32,9 +33,17 @@ implementation
 
 { TMainDataModule }
 
-procedure TMainDataModule.LazSerialRxData(Sender: TObject);
+procedure TMainDataModule.PdFileOpenAccept(Sender: TObject);
 begin
-  ShowMessage(LazSerial.ReadData);
+  EhgkFileLoader.FileName := PdFileOpen.Dialog.FileName;
+  if EhgkFileLoader.Load then
+  begin
+    ShowMessage(IntToStr(PageContainer.PageCount));
+  end
+  else
+  begin
+    // Show EhgkFileLoader.LastError
+  end;
 end;
 
 end.
