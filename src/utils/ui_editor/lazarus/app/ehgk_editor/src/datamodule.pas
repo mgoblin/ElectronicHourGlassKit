@@ -13,6 +13,7 @@ type
   { TMainDataModule }
 
   TMainDataModule = class(TDataModule)
+    NavPrevPageAction: TAction;
     NavFirstPageAction: TAction;
     PdFileOpen: TFileOpen;
     MainActionList: TActionList;
@@ -20,6 +21,7 @@ type
     PageContainer: TEhgkPageNavigatableContainer;
     procedure DataModuleCreate(Sender: TObject);
     procedure NavFirstPageActionExecute(Sender: TObject);
+    procedure NavPrevPageActionExecute(Sender: TObject);
     procedure PageContainerPageIndexChange(Sender: TObject);
     procedure PdFileOpenAccept(Sender: TObject);
   private
@@ -57,6 +59,11 @@ begin
   PageContainer.First;
 end;
 
+procedure TMainDataModule.NavPrevPageActionExecute(Sender: TObject);
+begin
+  PageContainer.Prior;
+end;
+
 procedure TMainDataModule.DataModuleCreate(Sender: TObject);
 begin
   PageContainerPageIndexChange(Sender);
@@ -65,6 +72,7 @@ end;
 procedure TMainDataModule.PageContainerPageIndexChange(Sender: TObject);
 begin
   NavFirstPageAction.Enabled := PageContainer.CanFirst;
+  // NavPrevPageAction.Enabled  := PageContainer.CanPrior;
 end;
 
 end.
