@@ -9,27 +9,62 @@ uses
   EhgkPageList;
 
 type
+  { Parse pages definitions file error event type }
   TEhgkParseErrorEvent = procedure(Sender: TObject; const Msg: string) of object;
+  {Nullable string type used for success pages defintion file load (no error messages) }
   TNullableString = specialize TNullable<String>;
 
+
+  /// <summary>
+  ///   Lazarus component for loading page definitions from an EHGK file.
+  ///   Parses the specified file, validates its contents, and populates
+  ///   the associated TEhgkPageContainer with the parsed pages.
+  ///   Fires OnLoaded on success or OnError on any failure.
+  /// </summary>
   TEhgkFileLoader = class(TComponent)
   private
-    FFileName: String;
-    FPageContainer: TEhgkPageContainer;
-    FLastError: TNullableString;
-    FOnLoaded: TNotifyEvent;
-    FOnError: TEhgkParseErrorEvent;
+    FFileName: String;                    { Path to the pages definition file }
+    FPageContainer: TEhgkPageContainer;   { Target container for loaded pages }
+    FLastError: TNullableString;          { Nullable string holding the last error message }
+    FOnLoaded: TNotifyEvent;              { Event fired after successful load }
+    FOnError: TEhgkParseErrorEvent;       { Event fired on parse or runtime errors }
     procedure SetFileName(const AValue: String);
     procedure SetPageContainer(AValue: TEhgkPageContainer);
   public
+    /// <summary>
+    ///   Creates an instance of TEhgkFileLoader owned by the specified component.
+    /// </summary>
     constructor Create(AOwner: TComponent); override;
+    /// <summary>
+    ///   Executes the load operation: validates inputs, parses the pages definition
+    ///   file, and populates PageContainer. Returns True on success, False on failure.
+    ///   On success fires OnLoaded; on failure fires OnError and sets LastError.
+    /// </summary>
     function Load: Boolean;
 
+    /// <summary>
+    ///   Contains the error message from the most recent Load call.
+    ///   Empty (null) if the last load succeeded or no load has been attempted.
+    /// </summary>
     property LastError: TNullableString read FLastError;
   published
+    /// <summary>
+    ///   Full or relative path to the EHGK pages definition file to load.
+    ///   Setting a new value clears any previous LastError.
+    /// </summary>
     property FileName: String read FFileName write SetFileName;
+    /// <summary>
+    ///   The TEhgkPageContainer that will be populated with pages parsed from FileName.
+    /// </summary>
     property PageContainer: TEhgkPageContainer read FPageContainer write SetPageContainer;
+    /// <summary>
+    ///   Event handler called after a successful load operation.
+    /// </summary>
     property OnLoaded: TNotifyEvent read FOnLoaded write FOnLoaded;
+    /// <summary>
+    ///   Event handler called when an error occurs during loading.
+    ///   Provides the error message via the Msg parameter.
+    /// </summary>
     property OnError: TEhgkParseErrorEvent read FOnError write FOnError;
   end;
 
@@ -60,7 +95,6 @@ end;
 function TEhgkFileLoader.Load: Boolean;
 var
   TempPages: TEhgkPageList;
-  i: Integer;
 begin
   Result := False;
   FLastError.Empty;
