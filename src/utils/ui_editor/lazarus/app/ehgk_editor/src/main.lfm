@@ -1,15 +1,14 @@
 object MainForm: TMainForm
   Left = 0
-  Height = 542
+  Height = 619
   Top = 0
-  Width = 446
+  Width = 251
   ActiveControl = LED1
   Caption = 'EHGK Editor'
-  ClientHeight = 209
-  ClientWidth = 320
+  ClientHeight = 619
+  ClientWidth = 251
   Menu = FormMainMenu
   PopupMenu = FormPopupMenu
-  LCLVersion = '4.0.0.4'
   OnCreate = FormCreate
   object LED1: TSimplifiedLed
     Left = 10
@@ -410,25 +409,9 @@ object MainForm: TMainForm
     Width = 32
     Editable = False
   end
-  object ButtonView: TButton
-    Left = 166
-    Height = 25
-    Top = 236
-    Width = 75
-    Caption = 'View'
-    TabOrder = 57
-    OnClick = ButtonViewClick
-  end
-  object EditPageValue: TEdit
-    Left = 166
-    Height = 34
-    Top = 196
-    Width = 80
-    TabOrder = 58
-  end
   object FormMainMenu: TMainMenu
-    Left = 296
-    Top = 128
+    Left = 40
+    Top = 256
     object FileMenuItem: TMenuItem
       Caption = 'File'
       object OpenMenuItem: TMenuItem
@@ -437,8 +420,8 @@ object MainForm: TMainForm
     end
   end
   object FormPopupMenu: TPopupMenu
-    Left = 296
-    Top = 56
+    Left = 40
+    Top = 112
     object OpenPopupItem: TMenuItem
       Action = MainDataModule.PdFileOpen
     end

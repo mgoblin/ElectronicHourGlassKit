@@ -14,8 +14,6 @@ type
 
   TMainForm = class(TForm)
     OpenPopupItem: TMenuItem;
-    ButtonView: TButton;
-    EditPageValue: TEdit;
     FormMainMenu: TMainMenu;
     FileMenuItem: TMenuItem;
     OpenMenuItem: TMenuItem;
@@ -77,7 +75,6 @@ type
     LED15: TSimplifiedLed;
     LED16: TSimplifiedLed;
     FormPopupMenu: TPopupMenu;
-    procedure ButtonViewClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
 
   private
@@ -98,33 +95,8 @@ uses
 
 { TMainForm }
 
-procedure TMainForm.ButtonViewClick(Sender: TObject);
-var
-  PageValue: TEhgkPageValue;
-begin
-  if Trim(EditPageValue.Text) = '' then
-  begin
-    ShowMessage('Enter the number');
-  end
-  else
-  begin
-    try
-      PageValue := TEhgkPageValue(StrToUInt64(EditPageValue.Text));
-      MainDataModule.PageContainer.Page[0].Value := PageValue;
-      LoadLedsFromContainer;
-    except
-      on E: EConvertError do
-      begin
-        ShowMessage('Error: ' + E.Message);
-      end;
-    end;
-  end;
-end;
-
 procedure TMainForm.FormCreate(Sender: TObject);
 begin
-  MainDataModule.PageContainer.Page[0].Value := 0;
-  EditPageValue.Text := UIntToStr(MainDataModule.PageContainer.Page[0].Value);
   LoadLedsFromContainer;
 end;
 
