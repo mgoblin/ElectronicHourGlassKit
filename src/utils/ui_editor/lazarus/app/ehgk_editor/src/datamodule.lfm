@@ -1,10 +1,12 @@
 object MainDataModule: TMainDataModule
+  OnCreate = DataModuleCreate
   OldCreateOrder = False
   Height = 176
   HorizontalOffset = 0
   VerticalOffset = 0
   Width = 734
   object PageContainer: TEhgkPageNavigatableContainer
+    OnPageIndexChange = PageContainerPageIndexChange
     CurrentPageIndex = 0
     Left = 80
     Top = 96
@@ -25,6 +27,11 @@ object MainDataModule: TMainDataModule
       Hint = 'Open'
       ShortCut = 16463
       OnAccept = PdFileOpenAccept
+    end
+    object NavFirstPageAction: TAction
+      Caption = 'First page'
+      ShortCut = 8262
+      OnExecute = NavFirstPageActionExecute
     end
   end
 end

@@ -13,10 +13,14 @@ type
   { TMainDataModule }
 
   TMainDataModule = class(TDataModule)
+    NavFirstPageAction: TAction;
     PdFileOpen: TFileOpen;
     MainActionList: TActionList;
     EhgkFileLoader: TEhgkFileLoader;
     PageContainer: TEhgkPageNavigatableContainer;
+    procedure DataModuleCreate(Sender: TObject);
+    procedure NavFirstPageActionExecute(Sender: TObject);
+    procedure PageContainerPageIndexChange(Sender: TObject);
     procedure PdFileOpenAccept(Sender: TObject);
   private
 
@@ -46,6 +50,21 @@ begin
   begin
     MessageDlg(EhgkFileLoader.LastError, mtError, [mbOK], 0);
   end;
+end;
+
+procedure TMainDataModule.NavFirstPageActionExecute(Sender: TObject);
+begin
+  PageContainer.First;
+end;
+
+procedure TMainDataModule.DataModuleCreate(Sender: TObject);
+begin
+  PageContainerPageIndexChange(Sender);
+end;
+
+procedure TMainDataModule.PageContainerPageIndexChange(Sender: TObject);
+begin
+  NavFirstPageAction.Enabled := PageContainer.CanFirst;
 end;
 
 end.

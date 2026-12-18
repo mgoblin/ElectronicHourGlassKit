@@ -6,13 +6,16 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Menus,
-  StdCtrls, ActnList, DataModule, SimplifiedLed;
+  ActnList, DataModule, SimplifiedLed;
 
 type
 
   { TMainForm }
 
   TMainForm = class(TForm)
+    NavFirstPopupItem: TMenuItem;
+    NavFirstMenuItem: TMenuItem;
+    PagesMenuItem: TMenuItem;
     OpenPopupItem: TMenuItem;
     FormMainMenu: TMainMenu;
     FileMenuItem: TMenuItem;
@@ -75,6 +78,7 @@ type
     LED15: TSimplifiedLed;
     LED16: TSimplifiedLed;
     FormPopupMenu: TPopupMenu;
+    Separator1: TMenuItem;
     procedure FormCreate(Sender: TObject);
 
   private
