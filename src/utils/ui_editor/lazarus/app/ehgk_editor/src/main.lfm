@@ -426,6 +426,9 @@ object MainForm: TMainForm
       object NavPrevMenuItem: TMenuItem
         Action = MainDataModule.NavPrevPageAction
       end
+      object NavNextMenuItem: TMenuItem
+        Action = MainDataModule.NavNextPageAction
+      end
     end
   end
   object FormPopupMenu: TPopupMenu
@@ -442,6 +445,9 @@ object MainForm: TMainForm
     end
     object NavPrevPopupItem: TMenuItem
       Action = MainDataModule.NavPrevPageAction
+    end
+    object NavNextPopupItem: TMenuItem
+      Action = MainDataModule.NavNextPageAction
     end
   end
 end

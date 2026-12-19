@@ -38,5 +38,10 @@ object MainDataModule: TMainDataModule
       ShortCut = 8272
       OnExecute = NavPrevPageActionExecute
     end
+    object NavNextPageAction: TAction
+      Caption = '&Next'
+      ShortCut = 8270
+      OnExecute = NavNextPageActionExecute
+    end
   end
 end

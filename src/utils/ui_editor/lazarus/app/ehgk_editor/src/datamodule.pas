@@ -13,6 +13,7 @@ type
   { TMainDataModule }
 
   TMainDataModule = class(TDataModule)
+    NavNextPageAction: TAction;
     NavPrevPageAction: TAction;
     NavFirstPageAction: TAction;
     PdFileOpen: TFileOpen;
@@ -21,12 +22,14 @@ type
     PageContainer: TEhgkPageNavigatableContainer;
     procedure DataModuleCreate(Sender: TObject);
     procedure NavFirstPageActionExecute(Sender: TObject);
+    procedure NavNextPageActionExecute(Sender: TObject);
     procedure NavPrevPageActionExecute(Sender: TObject);
     procedure PageContainerPageIndexChange(Sender: TObject);
     procedure PdFileOpenAccept(Sender: TObject);
   private
 
   public
+    procedure UpdateNavActionsEnabled;
 
   end;
 
@@ -52,11 +55,24 @@ begin
   begin
     MessageDlg(EhgkFileLoader.LastError, mtError, [mbOK], 0);
   end;
+  UpdateNavActionsEnabled;
+end;
+
+procedure TMainDataModule.UpdateNavActionsEnabled;
+begin
+  NavFirstPageAction.Enabled := PageContainer.CanFirst;
+  NavPrevPageAction.Enabled  := PageContainer.CanFirst;
+  NavNextPageAction.Enabled  := PageContainer.CanLast;
 end;
 
 procedure TMainDataModule.NavFirstPageActionExecute(Sender: TObject);
 begin
   PageContainer.First;
+end;
+
+procedure TMainDataModule.NavNextPageActionExecute(Sender: TObject);
+begin
+  PageContainer.Next;
 end;
 
 procedure TMainDataModule.NavPrevPageActionExecute(Sender: TObject);
@@ -66,13 +82,12 @@ end;
 
 procedure TMainDataModule.DataModuleCreate(Sender: TObject);
 begin
-  PageContainerPageIndexChange(Sender);
+  UpdateNavActionsEnabled;
 end;
 
 procedure TMainDataModule.PageContainerPageIndexChange(Sender: TObject);
 begin
-  NavFirstPageAction.Enabled := PageContainer.CanFirst;
-  NavPrevPageAction.Enabled  := PageContainer.CanFirst;
+  UpdateNavActionsEnabled;
 end;
 
 end.
