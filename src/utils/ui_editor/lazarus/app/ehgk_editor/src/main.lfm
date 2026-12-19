@@ -5,11 +5,10 @@ object MainForm: TMainForm
   Width = 251
   ActiveControl = LED1
   Caption = 'EHGK Editor'
-  ClientHeight = 209
-  ClientWidth = 320
+  ClientHeight = 619
+  ClientWidth = 251
   Menu = FormMainMenu
   PopupMenu = FormPopupMenu
-  LCLVersion = '4.0.0.4'
   OnCreate = FormCreate
   object LED1: TSimplifiedLed
     Left = 10
@@ -424,6 +423,9 @@ object MainForm: TMainForm
       object NavFirstMenuItem: TMenuItem
         Action = MainDataModule.NavFirstPageAction
       end
+      object NavPrevMenuItem: TMenuItem
+        Action = MainDataModule.NavPrevPageAction
+      end
     end
   end
   object FormPopupMenu: TPopupMenu
@@ -437,6 +439,9 @@ object MainForm: TMainForm
     end
     object NavFirstPopupItem: TMenuItem
       Action = MainDataModule.NavFirstPageAction
+    end
+    object NavPrevPopupItem: TMenuItem
+      Action = MainDataModule.NavPrevPageAction
     end
   end
 end

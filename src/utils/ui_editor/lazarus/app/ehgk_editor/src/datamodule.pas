@@ -72,7 +72,7 @@ end;
 procedure TMainDataModule.PageContainerPageIndexChange(Sender: TObject);
 begin
   NavFirstPageAction.Enabled := PageContainer.CanFirst;
-  // NavPrevPageAction.Enabled  := PageContainer.CanPrior;
+  NavPrevPageAction.Enabled  := PageContainer.CanFirst;
 end;
 
 end.
