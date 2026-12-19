@@ -12,7 +12,7 @@ uses
   Interfaces, // this includes the LCL widgetset
   Forms, LazSerialPort, Main, DataModule,
   { you can add units after this }
-  LazLogger;
+  LazLogger, About;
 
 {$R *.res}
 
@@ -32,6 +32,7 @@ begin
   Application.Initialize;
   Application.CreateForm(TMainDataModule, MainDataModule);
   Application.CreateForm(TMainForm, MainForm);
+  Application.CreateForm(TAboutForm, AboutForm);
   Application.Run;
 end.
 

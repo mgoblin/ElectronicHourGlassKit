@@ -1,0 +1,21 @@
+object AboutForm: TAboutForm
+  Left = 403
+  Height = 240
+  Top = 39
+  Width = 320
+  BorderStyle = bsDialog
+  Caption = 'About'
+  ClientHeight = 240
+  ClientWidth = 320
+  FormStyle = fsStayOnTop
+  Position = poWorkAreaCenter
+  object CloseFormButton: TButton
+    Left = 128
+    Height = 25
+    Top = 184
+    Width = 75
+    Caption = 'Ok'
+    TabOrder = 0
+    OnClick = CloseFormButtonClick
+  end
+end

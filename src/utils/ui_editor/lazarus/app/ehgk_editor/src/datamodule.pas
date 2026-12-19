@@ -6,13 +6,14 @@ interface
 
 uses
   Classes, SysUtils, Dialogs, EhgkPage, EhgkPageContainer,
-  EhgkFileLoader, ActnList, StdActns, LCLType;
+  EhgkFileLoader, ActnList, StdActns, LCLType, About;
 
 type
 
   { TMainDataModule }
 
   TMainDataModule = class(TDataModule)
+    ShowAboutAction: TAction;
     NavLastPageAction: TAction;
     NavNextPageAction: TAction;
     NavPrevPageAction: TAction;
@@ -28,6 +29,7 @@ type
     procedure NavPrevPageActionExecute(Sender: TObject);
     procedure PageContainerPageIndexChange(Sender: TObject);
     procedure PdFileOpenAccept(Sender: TObject);
+    procedure ShowAboutActionExecute(Sender: TObject);
   private
 
   public
@@ -58,6 +60,16 @@ begin
     MessageDlg(EhgkFileLoader.LastError, mtError, [mbOK], 0);
   end;
   UpdateNavActionsEnabled;
+end;
+
+procedure TMainDataModule.ShowAboutActionExecute(Sender: TObject);
+begin
+  AboutForm := TAboutForm.Create(Main.MainForm);
+  try
+    AboutForm.ShowModal;
+  finally
+    FreeAndNil(AboutForm);
+  end;
 end;
 
 procedure TMainDataModule.UpdateNavActionsEnabled;

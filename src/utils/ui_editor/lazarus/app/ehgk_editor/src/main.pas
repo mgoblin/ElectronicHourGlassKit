@@ -13,6 +13,7 @@ type
   { TMainForm }
 
   TMainForm = class(TForm)
+    AboutMenuItem: TMenuItem;
     NavLastMenuItem: TMenuItem;
     NavLastPopupItem: TMenuItem;
     NavNextPopupItem: TMenuItem;

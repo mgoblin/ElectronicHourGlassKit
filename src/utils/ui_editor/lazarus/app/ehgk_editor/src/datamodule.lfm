@@ -48,5 +48,9 @@ object MainDataModule: TMainDataModule
       ShortCut = 8268
       OnExecute = NavLastPageActionExecute
     end
+    object ShowAboutAction: TAction
+      Caption = 'About'
+      OnExecute = ShowAboutActionExecute
+    end
   end
 end

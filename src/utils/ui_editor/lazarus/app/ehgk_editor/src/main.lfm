@@ -433,6 +433,9 @@ object MainForm: TMainForm
         Action = MainDataModule.NavLastPageAction
       end
     end
+    object AboutMenuItem: TMenuItem
+      Action = MainDataModule.ShowAboutAction
+    end
   end
   object FormPopupMenu: TPopupMenu
     Left = 40
