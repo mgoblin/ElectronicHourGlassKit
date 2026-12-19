@@ -13,8 +13,10 @@ type
 
   TAboutForm = class(TForm)
     AuthorLabel1: TLabel;
+    VersionLabel1: TLabel;
     CloseFormButton: TButton;
     ProgramLabel: TLabel;
+    ProgramLabel1: TLabel;
     ProgramLabel2: TLabel;
     RepoLabel1: TLabel;
     RepoLabel2: TLabel;

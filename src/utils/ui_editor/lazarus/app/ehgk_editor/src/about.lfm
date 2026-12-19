@@ -12,7 +12,7 @@ object AboutForm: TAboutForm
   object CloseFormButton: TButton
     Left = 128
     Height = 25
-    Top = 200
+    Top = 208
     Width = 75
     Caption = 'Ok'
     TabOrder = 0
@@ -35,22 +35,29 @@ object AboutForm: TAboutForm
   object RepoLabel1: TLabel
     Left = 16
     Height = 27
-    Top = 88
+    Top = 80
     Width = 330
     Caption = 'http://github.com/mgoblin'
   end
   object RepoLabel2: TLabel
     Left = 16
     Height = 27
-    Top = 112
+    Top = 104
     Width = 304
     Caption = '/ElectronicHourGlassKit'
   end
   object AuthorLabel1: TLabel
-    Left = 16
+    Left = 15
     Height = 27
-    Top = 152
+    Top = 144
     Width = 343
     Caption = 'Michael Golovanov (C) 2026'
+  end
+  object VersionLabel1: TLabel
+    Left = 15
+    Height = 27
+    Top = 172
+    Width = 343
+    Caption = 'Version: 0.1.0 19 Dec 2026'
   end
 end

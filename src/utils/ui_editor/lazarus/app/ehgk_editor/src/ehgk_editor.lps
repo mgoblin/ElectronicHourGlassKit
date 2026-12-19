@@ -357,7 +357,7 @@
     <Debugger>
       <Backend Value="{0BBD7FF9-8EF4-4034-B203-24A74C72370E}"/>
     </Debugger>
-    <JumpHistory HistoryIndex="8">
+    <JumpHistory HistoryIndex="9">
       <Position>
         <Filename Value="datamodule.pas"/>
         <Caret Line="67" Column="18" TopLine="52"/>
@@ -393,6 +393,10 @@
       <Position>
         <Filename Value="about.pas"/>
         <Caret Line="36" Column="18"/>
+      </Position>
+      <Position>
+        <Filename Value="about.pas"/>
+        <Caret Column="66"/>
       </Position>
     </JumpHistory>
     <RunParams>
