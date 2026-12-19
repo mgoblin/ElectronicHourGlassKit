@@ -2,20 +2,55 @@ object AboutForm: TAboutForm
   Left = 403
   Height = 240
   Top = 39
-  Width = 320
+  Width = 358
   BorderStyle = bsDialog
   Caption = 'About'
   ClientHeight = 240
-  ClientWidth = 320
+  ClientWidth = 358
   FormStyle = fsStayOnTop
   Position = poWorkAreaCenter
   object CloseFormButton: TButton
     Left = 128
     Height = 25
-    Top = 184
+    Top = 200
     Width = 75
     Caption = 'Ok'
     TabOrder = 0
     OnClick = CloseFormButtonClick
+  end
+  object ProgramLabel1: TLabel
+    Left = 16
+    Height = 27
+    Top = 16
+    Width = 291
+    Caption = 'Electronical hourglass'
+  end
+  object ProgramLabel2: TLabel
+    Left = 16
+    Height = 27
+    Top = 40
+    Width = 211
+    Caption = 'kit pages editor'
+  end
+  object RepoLabel1: TLabel
+    Left = 16
+    Height = 27
+    Top = 88
+    Width = 330
+    Caption = 'http://github.com/mgoblin'
+  end
+  object RepoLabel2: TLabel
+    Left = 16
+    Height = 27
+    Top = 112
+    Width = 304
+    Caption = '/ElectronicHourGlassKit'
+  end
+  object AuthorLabel1: TLabel
+    Left = 16
+    Height = 27
+    Top = 152
+    Width = 343
+    Caption = 'Michael Golovanov (C) 2026'
   end
 end

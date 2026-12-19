@@ -47,8 +47,7 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="About"/>
         <IsVisibleTab Value="True"/>
-        <TopLine Value="16"/>
-        <CursorPos X="18" Y="34"/>
+        <CursorPos X="66"/>
         <UsageCount Value="21"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -358,7 +357,7 @@
     <Debugger>
       <Backend Value="{0BBD7FF9-8EF4-4034-B203-24A74C72370E}"/>
     </Debugger>
-    <JumpHistory HistoryIndex="4">
+    <JumpHistory HistoryIndex="8">
       <Position>
         <Filename Value="datamodule.pas"/>
         <Caret Line="67" Column="18" TopLine="52"/>
@@ -378,6 +377,22 @@
       <Position>
         <Filename Value="about.pas"/>
         <Caret Line="8" Column="66"/>
+      </Position>
+      <Position>
+        <Filename Value="about.pas"/>
+        <Caret Line="34" Column="18" TopLine="14"/>
+      </Position>
+      <Position>
+        <Filename Value="about.pas"/>
+        <Caret Line="36" Column="18" TopLine="14"/>
+      </Position>
+      <Position>
+        <Filename Value="about.pas"/>
+        <Caret Line="35" Column="18" TopLine="17"/>
+      </Position>
+      <Position>
+        <Filename Value="about.pas"/>
+        <Caret Line="36" Column="18"/>
       </Position>
     </JumpHistory>
     <RunParams>

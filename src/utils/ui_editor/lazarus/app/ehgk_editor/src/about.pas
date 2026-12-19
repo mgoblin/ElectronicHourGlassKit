@@ -12,7 +12,12 @@ type
   { TAboutForm }
 
   TAboutForm = class(TForm)
+    AuthorLabel1: TLabel;
     CloseFormButton: TButton;
+    ProgramLabel: TLabel;
+    ProgramLabel2: TLabel;
+    RepoLabel1: TLabel;
+    RepoLabel2: TLabel;
     procedure CloseFormButtonClick(Sender: TObject);
   private
 
