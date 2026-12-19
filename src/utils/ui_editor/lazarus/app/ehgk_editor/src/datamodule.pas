@@ -13,6 +13,7 @@ type
   { TMainDataModule }
 
   TMainDataModule = class(TDataModule)
+    NavLastPageAction: TAction;
     NavNextPageAction: TAction;
     NavPrevPageAction: TAction;
     NavFirstPageAction: TAction;
@@ -22,6 +23,7 @@ type
     PageContainer: TEhgkPageNavigatableContainer;
     procedure DataModuleCreate(Sender: TObject);
     procedure NavFirstPageActionExecute(Sender: TObject);
+    procedure NavLastPageActionExecute(Sender: TObject);
     procedure NavNextPageActionExecute(Sender: TObject);
     procedure NavPrevPageActionExecute(Sender: TObject);
     procedure PageContainerPageIndexChange(Sender: TObject);
@@ -63,11 +65,17 @@ begin
   NavFirstPageAction.Enabled := PageContainer.CanFirst;
   NavPrevPageAction.Enabled  := PageContainer.CanFirst;
   NavNextPageAction.Enabled  := PageContainer.CanLast;
+  NavLastPageAction.Enabled  := PageContainer.CanLast;
 end;
 
 procedure TMainDataModule.NavFirstPageActionExecute(Sender: TObject);
 begin
   PageContainer.First;
+end;
+
+procedure TMainDataModule.NavLastPageActionExecute(Sender: TObject);
+begin
+  PageContainer.Last;
 end;
 
 procedure TMainDataModule.NavNextPageActionExecute(Sender: TObject);
@@ -88,6 +96,7 @@ end;
 procedure TMainDataModule.PageContainerPageIndexChange(Sender: TObject);
 begin
   UpdateNavActionsEnabled;
+  Main.MainForm.LoadLedsFromContainer;
 end;
 
 end.

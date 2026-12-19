@@ -29,7 +29,7 @@ object MainDataModule: TMainDataModule
       OnAccept = PdFileOpenAccept
     end
     object NavFirstPageAction: TAction
-      Caption = 'First page'
+      Caption = '&First page'
       ShortCut = 8262
       OnExecute = NavFirstPageActionExecute
     end
@@ -39,9 +39,14 @@ object MainDataModule: TMainDataModule
       OnExecute = NavPrevPageActionExecute
     end
     object NavNextPageAction: TAction
-      Caption = '&Next'
+      Caption = '&Next page'
       ShortCut = 8270
       OnExecute = NavNextPageActionExecute
+    end
+    object NavLastPageAction: TAction
+      Caption = '&Last page'
+      ShortCut = 8268
+      OnExecute = NavLastPageActionExecute
     end
   end
 end
